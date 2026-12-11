@@ -1,110 +1,33 @@
-<div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&height=200&section=header&text=Hey%20%F0%9F%91%8B,%20I'm%20Zaid!&fontSize=50&animation=fadeIn&fontAlignY=38" alt="Header" />
+# Hey, I'm Zaid Hossain
 
-  <br/>
+I build **local-first desktop apps, web tools, and AI automation systems** — and document the real builds (including what broke) on YouTube.
 
-  [![Typing SVG](https://readme-typing-svg.demolab.com?font=Varela+Round&weight=700&size=24&pause=1000&color=FF6B6B;4ECDC4;FFE66D&center=true&vCenter=true&width=700&lines=🚀+AI+Automation+Expert+%26+Web+Developer;✨+I+build+the+tech.+You+focus+on+business.;💻+Websites+%C2%B7+AI+Chatbots+%C2%B7+Workflows;🎯+Turning+complex+tech+into+simple+solutions.)](https://git.io/typing-svg)
-  
-
-</div>
+**[Website](https://zaidhossain.com)** · **[YouTube @Zaid_Hossain](https://www.youtube.com/@Zaid_Hossain)** · **[LinkedIn](https://www.linkedin.com/in/zaid-hossain)** · **[Email](mailto:hello.zaidhossain@gmail.com)**
 
 ---
 
-## 🧑‍💻 About Me
+### Shipped Products & Flagship Builds
 
-I'm **Zaid Hossain** — a developer specializing in **AI Automation** and **Web Development**.
-
-I work with businesses and entrepreneurs who want to use technology as a competitive advantage — without needing to understand the technical side themselves. My job is to understand what's slowing you down and build something that fixes it.
-
-- 🔭 &nbsp; Currently building: AI-powered web tools & automation workflows
-- 💼 &nbsp; **Open to:** Freelance projects & collaborations
-- 💬 &nbsp; **Ask me about:** Web development, AI chatbots, workflow automation
-- ⚡ &nbsp; *In a world full of AI-generated code, I still prefer to build it — line by line, on purpose.*
-
----
-
-## 🛠️ Tech Stack
-
-**Languages & Frameworks**
-
-<p align="left">
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=js,html,css,tailwind,react,nextjs&perline=6" />
-  </a>
-</p>
-
-<br/>
-
-**AI & Automation**
-
-<table border="0" cellspacing="0" cellpadding="12">
-  <tr>
-    <td align="center">
-      <img src="https://cdn.simpleicons.org/n8n/EA4B71" width="40" height="40"/><br/>
-      <sub><b>n8n</b></sub>
-    </td>
-    <td align="center">
-      <img src="https://cdn.simpleicons.org/make/6D00CC" width="40" height="40"/><br/>
-      <sub><b>Make</b></sub>
-    </td>
-    <td align="center">
-      <img src="https://cdn.simpleicons.org/zapier/FF4A00" width="40" height="40"/><br/>
-      <sub><b>Zapier</b></sub>
-    </td>
-    <td align="center">
-      <img src="https://cdn.simpleicons.org/anthropic/D97757" width="40" height="40"/><br/>
-      <sub><b>Claude AI</b></sub>
-    </td>
-    <td align="center">
-      <img src="https://cdn.simpleicons.org/googlegemini/4285F4" width="40" height="40"/><br/>
-      <sub><b>Gemini</b></sub>
-    </td>
-  </tr>
-</table>
-
-
+| Project | What It Does | Links |
+|---|---|---|
+| **Silent Voice** | Local-first offline voice dictation & TTS desktop app (Tauri 2 + Rust + whisper.cpp + Piper) | [Website](https://zaidhossain.com/silent-voice/) · [Repo](https://github.com/zahidhossin39/Silent-Voice) |
+| **Sky Shot** | Fast cross-platform screenshot tool with instant blur/redact & offline OCR | [Website](https://zaidhossain.com/skyshot/) · [Repo](https://github.com/zahidhossin39/SkyShot) |
+| **Musely** | Clean Material 3 Android music player built with Kotlin & Jetpack Compose | [Repo](https://github.com/zahidhossin39/musely) |
+| **Computer-Auto** | Local-first Windows voice & GUI automation agent with offline STT + Vision fallback | [Repo](https://github.com/zahidhossin39/Computer-Auto) |
+| **Bright Rainbow** | Slingshot effort slider & quota monitor plugin for Antigravity | [Repo](https://github.com/zahidhossin39/bright-rainbow) |
+| **Cadence** | Seam-aware break reminders & Flowtime focus sessions (Tauri + Rust) | [Repo](https://github.com/zahidhossin39/cadence) |
 
 ---
 
-## 📊 GitHub Stats
+### Core Stack
 
-<div align="center">
-
-<img src="https://github-readme-stats.vercel.app/api?username=zahidhossin39&show_icons=true&hide_border=true&bg_color=0D1117&title_color=6C63FF&icon_color=FF6B6B&text_color=c9d1d9&rank_icon=github" width="48%" />
-
-<img src="https://github-readme-streak-stats.herokuapp.com/?user=zahidhossin39&hide_border=true&background=0D1117&ring=6C63FF&fire=FF6B6B&currStreakLabel=6C63FF&sideLabels=c9d1d9&dates=c9d1d9&currStreakNum=ffffff&sideNums=ffffff" width="48%" />
-
-</div>
-
-<div align="center">
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=zahidhossin39&layout=compact&hide_border=true&bg_color=0D1117&title_color=6C63FF&text_color=c9d1d9&langs_count=6" width="42%" />
-</div>
+**Desktop & Mobile:** Rust · Tauri 2 · Kotlin · Jetpack Compose  
+**Web:** TypeScript · React · Next.js · Astro · Tailwind CSS  
+**AI & Automation:** Python · whisper.cpp · llama.cpp · ONNX · AI Coding Agents
 
 ---
 
-## 🤝 Let's Connect
+### Work With Me
 
-<div align="center">
-  <a href="https://www.linkedin.com/in/zaid-hossain/">
-    <img src="https://skillicons.dev/icons?i=linkedin" width="30" alt="LinkedIn" />
-  </a>
-  <!-- &nbsp;&nbsp;
-  <a href="Need to add portfolio website">
-    <img src="https://skillicons.dev/icons?i=netlify" width="30" alt="Portfolio" />
-  </a> -->
-  &nbsp;&nbsp;
-  <a href="mailto:zahidhossin39@gmail.com">
-    <img src="https://skillicons.dev/icons?i=gmail" width="30" alt="Gmail" />
-  </a>
-</div>
-
----
-
-<div align="center">
-  <img src="https://komarev.com/ghpvc/?username=zahidhossin39&color=6C63FF&style=flat-square&label=Profile+Views" />
-</div>
-
-<div align="center">
-  <br><br>
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=timeGradient&height=120&section=footer&animation=twinkling" width="100%" alt="Animated Footer Wave" />
-</div>
+Need a custom web app, desktop utility, or AI workflow for your business?  
+Book a call or reach out at **[zaidhossain.com](https://zaidhossain.com)**.
