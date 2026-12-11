@@ -222,6 +222,13 @@ class TestProfileAssets(unittest.TestCase):
         root = ET.fromstring(svg)
         self.assertIsNotNone(root)
 
+    def test_deterministic_stats_no_volatile_timestamp(self) -> None:
+        raw = {"data": {"user": {"contributionsCollection": {"contributionCalendar": {"totalContributions": 5, "weeks": []}}}}}
+        a = json.dumps(fetch_stats.normalize_stats(raw), sort_keys=True)
+        b = json.dumps(fetch_stats.normalize_stats(raw), sort_keys=True)
+        self.assertEqual(a, b)
+        self.assertNotIn("generated_at", a)
+
 
 if __name__ == "__main__":
     unittest.main()

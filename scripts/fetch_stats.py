@@ -15,7 +15,6 @@ import os
 import sys
 import urllib.error
 import urllib.request
-from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -157,7 +156,6 @@ def normalize_stats(raw: dict[str, Any], login: str = DEFAULT_LOGIN) -> dict[str
 
     return {
         "login": login,
-        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "contributions": {
             "total": total_contribs,
             "active_days": active_days,
