@@ -22,7 +22,7 @@
       <rect x="0.5" y="0.5" width="839" height="214" rx="16"/>
     </clipPath>
     <clipPath id="svTextReveal">
-      <rect x="454" y="148" width="268" height="26" class="sv-reveal"/>
+      <rect x="454" y="152" width="256" height="24" class="sv-reveal"/>
     </clipPath>
   </defs>
 
@@ -30,7 +30,7 @@
     .sv-bar { animation: svPulse 1.8s ease-in-out infinite; }
     .sv-rec { animation: svRecBlink 1.8s ease-in-out infinite; }
     .sv-ring { transform-origin: 620px 92px; animation: svRingOut 3.2s ease-out infinite; }
-    .sv-reveal { transform-origin: 454px 160px; animation: svType 6.2s ease-in-out infinite; }
+    .sv-reveal { transform-origin: 454px 164px; animation: svType 6.2s ease-in-out infinite; }
     .sv-caret { animation: svCaretMove 6.2s ease-in-out infinite, svCaretBlink 0.9s steps(2, end) infinite; }
     @keyframes svPulse {
       0%, 100% { transform: scaleY(0.42); opacity: 0.78; }
@@ -43,19 +43,19 @@
     }
     @keyframes svType {
       0%, 34% { transform: scaleX(1); }
-      40%, 45% { transform: scaleX(0.02); }
+      40%, 46% { transform: scaleX(0); }
       88%, 100% { transform: scaleX(1); }
     }
     @keyframes svCaretMove {
-      0%, 34% { transform: translateX(262px); }
-      40%, 45% { transform: translateX(0px); }
-      88%, 100% { transform: translateX(262px); }
+      0%, 34% { transform: translateX(256px); }
+      40%, 46% { transform: translateX(0px); }
+      88%, 100% { transform: translateX(256px); }
     }
     @keyframes svCaretBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.15; } }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+    .rm-static { display: none; } @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .smil-motion { display: none !important; } .rm-static { display: inline !important; } }
     @media (prefers-reduced-motion: reduce) {
       .sv-reveal { transform: scaleX(1); }
-      .sv-caret { transform: translateX(262px); opacity: 1; }
+      .sv-caret { transform: translateX(256px); opacity: 1; }
     }
   </style>
 
@@ -93,7 +93,7 @@
   <text x="273.0" y="139.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.8" font-weight="500" fill="#CBD2E2">Piper TTS</text>
 
     <line x1="28" y1="166" x2="398" y2="166" stroke="#252B3D" stroke-width="1"/>
-    <text x="28" y="188" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.8" fill="#9AA1B4">v0.4.0 · 18 releases · 4 ★ · Win · Mac · Linux</text>
+    <text x="28" y="188" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.2" fill="#9AA1B4">v0.4.0 · 18 releases · 4 ★ · Win · Mac · Linux</text>
     <text x="398" y="188" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#F97316">Explore ↗</text>
 
     <!-- RIGHT ANIMATED LIVE STAGE -->
@@ -122,9 +122,9 @@
       <rect x="438" y="138" width="366" height="44" rx="9" fill="#141824" stroke="#252B3D" stroke-width="1"/>
       <text x="454" y="152" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.2" font-weight="600" letter-spacing="1.1" fill="#747C94">LIVE TRANSCRIPT · ZERO CLOUD</text>
       <g clip-path="url(#svTextReveal)">
-        <text x="454" y="170" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#F4F1EA">Fast local voice notes, zero cloud lag.</text>
+        <text x="454" y="170" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.3" font-weight="500" fill="#F4F1EA" textLength="254" lengthAdjust="spacing">Fast local voice notes, zero cloud lag.</text>
       </g>
-      <rect x="455" y="158" width="2.2" height="14" rx="1" fill="#FDBA74" class="sv-caret"/>
+      <rect x="456" y="158" width="2.2" height="14" rx="1" fill="#FDBA74" class="sv-caret"/>
     </g>
   </g>
 

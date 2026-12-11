@@ -14,9 +14,11 @@
     <path id="brArc" d="M 284 96 Q 316 26, 366 49"/><path id="brKoiPath" d="M 278 126 Q 329 114, 380 128"/>
   </defs>
   <style>
-    .br-peak { animation: brTowerHit 3.4s ease-in-out infinite; }
-@keyframes brTowerHit { 0%, 78%, 100% { opacity: 0.88; } 88% { opacity: 1; } }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+    .br-peak { animation: brTowerHit 3.4s ease-out -1.3s infinite; }
+.br-hit { opacity: 0; transform-origin: 364px 52px; animation: brImpact 3.4s ease-out -1.3s infinite; }
+@keyframes brTowerHit { 0%, 84% { opacity: 0.86; } 96%, 100% { opacity: 1; } }
+@keyframes brImpact { 0%, 88% { transform: scale(0.5); opacity: 0; } 96% { transform: scale(1.2); opacity: 0.85; } 100% { transform: scale(1.7); opacity: 0; } }
+    .rm-static { display: none; } @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .smil-motion { display: none !important; } .rm-static { display: inline !important; } }
   </style>
 
   <g clip-path="url(#brClip)">
@@ -52,21 +54,34 @@
       <rect x="321" y="79" width="12" height="29" rx="3" fill="#8B5CF6" opacity="0.92"/>
       <rect x="339" y="66" width="12" height="42" rx="3" fill="#FBBF24" opacity="0.94"/>
       <rect x="357" y="52" width="14" height="56" rx="3.5" fill="#F87171" class="br-peak"/>
+      <circle cx="364" cy="52" r="7" fill="none" stroke="#FBBF24" stroke-width="1.4" class="br-hit"/>
 
-      <!-- Launching Ember Orb -->
-      <circle r="4.2" fill="#FBBF24" stroke="#FFFBEB" stroke-width="1">
-        <animateMotion dur="3.4s" begin="-1.3s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.22 0.78 0.35 1">
-          <mpath href="#brArc"/>
-        </animateMotion>
-      </circle>
+      <!-- Launching Ember Orb (SMIL hidden cleanly under prefers-reduced-motion) -->
+      <g class="smil-motion">
+        <circle r="4.2" fill="#FBBF24" stroke="#FFFBEB" stroke-width="1">
+          <animateMotion dur="3.4s" begin="-1.3s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.22 0.78 0.35 1">
+            <mpath href="#brArc"/>
+          </animateMotion>
+        </circle>
+      </g>
+      <g class="rm-static">
+        <circle cx="322" cy="59" r="4.2" fill="#FBBF24" stroke="#FFFBEB" stroke-width="1"/>
+      </g>
 
       <!-- Tiny Swimming Ink Koi Along Quiet Current -->
       <path d="M 278 126 Q 329 114, 380 128" fill="none" stroke="#6366F1" stroke-opacity="0.26" stroke-width="1.2"/>
-      <g>
-        <path d="M -5 0 C -2 -2.6, 2 -2.6, 5 0 C 2 2.6, -2 2.6, -5 0 Z M -5 0 L -8.2 -2.4 L -7.4 0 L -8.2 2.4 Z" fill="#F87171" opacity="0.9"/>
-        <animateMotion dur="6.2s" begin="-2.6s" repeatCount="indefinite" rotate="auto">
-          <mpath href="#brKoiPath"/>
-        </animateMotion>
+      <g class="smil-motion">
+        <g>
+          <path d="M -5 0 C -2 -2.6, 2 -2.6, 5 0 C 2 2.6, -2 2.6, -5 0 Z M -5 0 L -8.2 -2.4 L -7.4 0 L -8.2 2.4 Z" fill="#F87171" opacity="0.9"/>
+          <animateMotion dur="6.2s" begin="-2.6s" repeatCount="indefinite" rotate="auto">
+            <mpath href="#brKoiPath"/>
+          </animateMotion>
+        </g>
+      </g>
+      <g class="rm-static">
+        <g transform="translate(329, 120)">
+          <path d="M -5 0 C -2 -2.6, 2 -2.6, 5 0 C 2 2.6, -2 2.6, -5 0 Z M -5 0 L -8.2 -2.4 L -7.4 0 L -8.2 2.4 Z" fill="#F87171" opacity="0.9"/>
+        </g>
       </g>
     
 

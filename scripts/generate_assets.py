@@ -16,7 +16,7 @@ import argparse
 import html
 import json
 import math
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -127,15 +127,15 @@ THEMES: dict[str, dict[str, str]] = {
         "divider_line": "#D8D3C6",
         "sky0": "#F5F0E4",
         "sky1": "#EAE2D1",
-        "mtn_far": "#D8D0C0",
-        "mtn_mid": "#C5BCAE",
-        "mtn_near": "#AEA596",
+        "mtn_far": "#DED6C8",
+        "mtn_mid": "#CEC5B6",
+        "mtn_near": "#C4BAAB",
         "tree": "#3D3A35",
         "moon_core": "#FFFDF7",
         "moon_glow": "#D49B26",
         "swirl": "rgba(21,23,34,0.11)",
         "swirl_gold": "rgba(176,122,14,0.22)",
-        "sig_gold": "#6B4503",
+        "sig_gold": "#5A3A02",
         "river_ch": "#DCE6ED",
         "river_grid": "rgba(21,23,34,0.06)",
         "stage_bg": "#0C1018",
@@ -148,8 +148,11 @@ THEMES: dict[str, dict[str, str]] = {
 }
 
 REDUCED_MOTION_CSS = (
+    ".rm-static { display: none; } "
     "@media (prefers-reduced-motion: reduce) { "
     "*, *::before, *::after { animation: none !important; transition: none !important; } "
+    ".smil-motion { display: none !important; } "
+    ".rm-static { display: inline !important; } "
     "}"
 )
 
@@ -267,8 +270,45 @@ def render_hero(theme: str, stats: dict[str, Any], glyphs: dict[str, Any]) -> st
     river_lower = "M 910 258 C 775 244, 655 292, 484 284 C 314 276, 178 302, -10 291"
 
     moon_halo_op = "0.34" if theme == "dark" else "0.28"
-    left_mask_end = "0.97" if theme == "dark" else "0.95"
-    sig_stroke = "rgba(7,9,16,0.85)" if theme == "dark" else "rgba(250,248,244,0.85)"
+    left_mask_end = "0.97" if theme == "dark" else "0.96"
+    sig_stroke_attr = (
+        'stroke="rgba(7,9,16,0.78)" stroke-width="1.6" paint-order="stroke"'
+        if theme == "dark"
+        else ""
+    )
+    site_stroke_attr = (
+        'stroke="rgba(7,9,16,0.72)" stroke-width="1.3" paint-order="stroke"'
+        if theme == "dark"
+        else ""
+    )
+    sig_scrim_svg = (
+        '<ellipse cx="758" cy="198" rx="146" ry="52" fill="url(#hSigMist)"/>'
+        if theme == "light"
+        else ""
+    )
+
+    # Dynamic, symmetrically padded metric pills (overflow-safe for large numbers)
+    metric_specs = [
+        (total_contribs, "contributions", t["cyan"]),
+        (total_rels, "releases", t["gold"]),
+        (pinned_apps, "shipped apps", t["ember"]),
+    ]
+    pills_svg: list[str] = []
+    px = 0.0
+    for val_s, lbl_s, dot_col in metric_specs:
+        pw = round(26.0 + len(val_s) * 7.2 + 5.0 + len(lbl_s) * 5.9 + 14.0, 1)
+        pills_svg.append(
+            f'<rect x="{px:.1f}" y="0" width="{pw:.1f}" height="30" rx="15" '
+            f'fill="{t["surface"]}" stroke="{t["border_soft"]}" stroke-width="1"/>'
+            f'<circle cx="{px + 15.0:.1f}" cy="15" r="3.5" fill="{dot_col}"/>'
+            f'<text x="{px + 26.0:.1f}" y="19.5" font-size="11.5">'
+            f'<tspan font-family="{FONT_MONO}" font-weight="700" fill="{t["ink"]}">{esc(val_s)}</tspan>'
+            f'<tspan dx="5" font-family="{FONT_SANS}" fill="{t["muted"]}">{esc(lbl_s)}</tspan>'
+            f'</text>'
+        )
+        px += pw + 10.0
+
+    mist_col = "#1D263B" if theme == "dark" else "#FAF8F4"
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 310" width="900" height="310" role="img" aria-label="Zaid Hossain — Independent builder of local-first desktop apps, web tools, and AI automations">
   <defs>
@@ -288,6 +328,16 @@ def render_hero(theme: str, stats: dict[str, Any], glyphs: dict[str, Any]) -> st
       <stop offset="32%" stop-color="{t['moon_glow']}" stop-opacity="{moon_halo_op}"/>
       <stop offset="100%" stop-color="{t['moon_glow']}" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="hSigMist" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FAF8F4" stop-opacity="0.88"/>
+      <stop offset="52%" stop-color="#FAF8F4" stop-opacity="0.54"/>
+      <stop offset="100%" stop-color="#FAF8F4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hMist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="{mist_col}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="{mist_col}" stop-opacity="{'0.34' if theme == 'dark' else '0.45'}"/>
+      <stop offset="100%" stop-color="{mist_col}" stop-opacity="0"/>
+    </linearGradient>
     <linearGradient id="hRiverGrad" x1="1" y1="0" x2="0" y2="0">
       <stop offset="0%" stop-color="{t['gold']}" stop-opacity="0.92"/>
       <stop offset="42%" stop-color="{t['cyan']}" stop-opacity="0.82"/>
@@ -314,28 +364,28 @@ def render_hero(theme: str, stats: dict[str, Any], glyphs: dict[str, Any]) -> st
       <rect x="0.5" y="0.5" width="899" height="309" rx="16"/>
     </clipPath>
     <clipPath id="hNameClip">
-      <path d="{name_g['d']}" transform="translate(42, 74)"/>
+      <path d="{name_g['d']}" transform="translate(42, 72)"/>
     </clipPath>
     <path id="hSparkPath1" d="{river_main}"/>
     <path id="hSparkPath2" d="{river_upper}"/>
   </defs>
 
   <style>
-    .swirl-a {{ transform-origin: 738px 104px; animation: hSpinA 42s linear infinite; }}
-    .swirl-b {{ transform-origin: 738px 104px; animation: hSpinB 58s linear infinite reverse; }}
-    .moon-halo {{ transform-origin: 738px 104px; animation: hBreathe 7s ease-in-out infinite; }}
+    .swirl-a {{ transform-origin: 738px 102px; animation: hSpinA 42s linear infinite; }}
+    .swirl-b {{ transform-origin: 738px 102px; animation: hSpinB 58s linear infinite reverse; }}
+    .moon-halo {{ transform-origin: 738px 102px; animation: hBreathe 7s ease-in-out infinite; }}
     .star-1 {{ animation: hTwinkle 3.8s ease-in-out infinite; }}
     .star-2 {{ animation: hTwinkle 5.1s ease-in-out 1.2s infinite; }}
     .star-3 {{ animation: hTwinkle 4.4s ease-in-out 2.4s infinite; }}
-    .river-flow {{ stroke-dasharray: 220 720; animation: hRiverGlide 7.5s linear infinite; }}
-    .river-flow2 {{ stroke-dasharray: 140 800; animation: hRiverGlide 10.5s linear -3.5s infinite; }}
+    .river-flow {{ stroke-dasharray: 220 780; animation: hRiverGlide 7.5s linear infinite; }}
+    .river-flow2 {{ stroke-dasharray: 150 850; animation: hRiverGlide 10.5s linear -3.5s infinite; }}
     .live-dot {{ transform-origin: 79px 48px; animation: hPulseDot 2.8s ease-in-out infinite; }}
     .name-sheen {{ animation: hSheen 8.5s ease-in-out infinite; }}
     @keyframes hSpinA {{ from {{ transform: rotate(0deg); }} to {{ transform: rotate(360deg); }} }}
     @keyframes hSpinB {{ from {{ transform: rotate(0deg); }} to {{ transform: rotate(360deg); }} }}
     @keyframes hBreathe {{ 0%, 100% {{ transform: scale(1); opacity: 0.88; }} 50% {{ transform: scale(1.07); opacity: 1; }} }}
     @keyframes hTwinkle {{ 0%, 100% {{ opacity: 0.25; }} 50% {{ opacity: 0.95; }} }}
-    @keyframes hRiverGlide {{ from {{ stroke-dashoffset: 0; }} to {{ stroke-dashoffset: 940; }} }}
+    @keyframes hRiverGlide {{ from {{ stroke-dashoffset: 0; }} to {{ stroke-dashoffset: 1000; }} }}
     @keyframes hPulseDot {{ 0%, 100% {{ transform: scale(1); opacity: 0.9; }} 50% {{ transform: scale(1.38); opacity: 0.45; }} }}
     @keyframes hSheen {{
       0%, 62% {{ transform: translateX(-140px); opacity: 0; }}
@@ -352,15 +402,15 @@ def render_hero(theme: str, stats: dict[str, Any], glyphs: dict[str, Any]) -> st
 
     <!-- Subtle Sky Starry-Night Ink Swirls around Moon (Right Hemisphere) -->
     <g opacity="0.92">
-      <circle cx="738" cy="104" r="118" fill="url(#hMoonAura)" class="moon-halo"/>
+      <circle cx="738" cy="102" r="118" fill="url(#hMoonAura)" class="moon-halo"/>
       <g class="swirl-a" fill="none" stroke-linecap="round">
-        <circle cx="738" cy="104" r="64" stroke="{t['swirl']}" stroke-width="1.2" stroke-dasharray="58 26 24 38"/>
-        <circle cx="738" cy="104" r="88" stroke="{t['swirl_gold']}" stroke-width="1.1" stroke-dasharray="84 42 18 46"/>
-        <circle cx="738" cy="104" r="118" stroke="{t['swirl']}" stroke-width="1" stroke-dasharray="110 64 36 52"/>
+        <circle cx="738" cy="102" r="64" stroke="{t['swirl']}" stroke-width="1.2" stroke-dasharray="58 26 24 38"/>
+        <circle cx="738" cy="102" r="88" stroke="{t['swirl_gold']}" stroke-width="1.1" stroke-dasharray="84 42 18 46"/>
+        <circle cx="738" cy="102" r="118" stroke="{t['swirl']}" stroke-width="1" stroke-dasharray="110 64 36 52"/>
       </g>
       <g class="swirl-b" fill="none" stroke-linecap="round">
-        <circle cx="738" cy="104" r="76" stroke="{t['swirl']}" stroke-width="0.9" stroke-dasharray="36 54 68 32"/>
-        <circle cx="738" cy="104" r="103" stroke="{t['swirl']}" stroke-width="0.9" stroke-dasharray="62 44 26 68"/>
+        <circle cx="738" cy="102" r="76" stroke="{t['swirl']}" stroke-width="0.9" stroke-dasharray="36 54 68 32"/>
+        <circle cx="738" cy="102" r="103" stroke="{t['swirl']}" stroke-width="0.9" stroke-dasharray="62 44 26 68"/>
       </g>
 
       <!-- Subtle distant stars -->
@@ -371,22 +421,30 @@ def render_hero(theme: str, stats: dict[str, Any], glyphs: dict[str, Any]) -> st
       <circle cx="604" cy="118" r="1.0" fill="{t['ink']}" class="star-3"/>
 
       <!-- Full Moon Disc -->
-      <circle cx="738" cy="104" r="40" fill="{t['moon_core']}" opacity="0.96"/>
-      <circle cx="749" cy="96" r="35" fill="{t['moon_core']}" opacity="0.18"/>
+      <circle cx="738" cy="102" r="40" fill="{t['moon_core']}" opacity="0.96"/>
+      <circle cx="749" cy="94" r="35" fill="{t['moon_core']}" opacity="0.18"/>
 
-      <!-- Layered Sumi-e Mountain Ridges -->
+      <!-- Layered Sumi-e Mountain Ridges with Distant Pine Silhouettes -->
       <path d="M 450 232 C 520 198, 578 166, 636 184 C 690 200, 742 162, 804 176 C 850 186, 878 164, 912 154 L 912 312 L 450 312 Z" fill="{t['mtn_far']}" opacity="0.88"/>
+      <g fill="{t['mtn_mid']}" opacity="0.78">
+        <polygon points="562,190 568,166 574,190"/>
+        <polygon points="576,188 583,160 590,188"/>
+        <polygon points="592,192 598,170 604,192"/>
+        <polygon points="610,196 615,176 620,196"/>
+      </g>
+      <rect x="460" y="182" width="440" height="44" fill="url(#hMist)"/>
       <path d="M 480 258 C 556 218, 616 196, 678 212 C 722 224, 756 178, 818 192 C 864 202, 886 188, 912 182 L 912 312 L 480 312 Z" fill="{t['mtn_mid']}" opacity="0.94"/>
       <!-- Crag beneath the Moon with Stylized Pine Silhouette -->
-      <path d="M 656 266 L 698 188 L 728 152 L 752 146 L 774 164 L 824 236 L 912 228 L 912 312 L 620 312 Z" fill="{t['mtn_near']}"/>
+      <path d="M 656 266 L 698 186 L 728 150 L 752 144 L 774 162 L 824 234 L 912 226 L 912 312 L 620 312 Z" fill="{t['mtn_near']}"/>
       <!-- Stylized Bonsai-Pine Branch Reaching Across Moon Base -->
       <g fill="{t['tree']}">
-        <path d="M 736 154 C 734 136, 738 122, 744 114 C 749 107, 742 104, 738 112 C 732 122, 728 136, 728 154 Z"/>
-        <path d="M 736 128 C 722 126, 706 124, 694 128 C 708 130, 722 132, 736 134 Z"/>
-        <ellipse cx="705" cy="122" rx="18" ry="5.5" transform="rotate(-7 705 122)"/>
-        <ellipse cx="732" cy="112" rx="22" ry="6.5" transform="rotate(-3 732 112)"/>
-        <ellipse cx="755" cy="119" rx="17" ry="5.2" transform="rotate(6 755 119)"/>
-        <ellipse cx="742" cy="103" rx="13" ry="4.5"/>
+        <path d="M 736 152 C 734 134, 738 120, 744 112 C 749 105, 742 102, 738 110 C 732 120, 728 134, 728 152 Z"/>
+        <path d="M 736 126 C 722 124, 706 122, 694 126 C 708 128, 722 130, 736 132 Z"/>
+        <path d="M 739 120 C 750 116, 761 115, 770 118 C 760 120, 749 122, 739 124 Z"/>
+        <ellipse cx="705" cy="120" rx="18" ry="5.5" transform="rotate(-7 705 120)"/>
+        <ellipse cx="732" cy="110" rx="22" ry="6.5" transform="rotate(-3 732 110)"/>
+        <ellipse cx="757" cy="117" rx="17" ry="5.2" transform="rotate(6 757 117)"/>
+        <ellipse cx="742" cy="101" rx="13" ry="4.5"/>
       </g>
 
       <!-- Left soft scrim so typography has pure gallery legibility -->
@@ -399,32 +457,39 @@ def render_hero(theme: str, stats: dict[str, Any], glyphs: dict[str, Any]) -> st
       <path d="{river_upper}" stroke="url(#hRiverSoft)" stroke-width="2.2"/>
       <path d="{river_lower}" stroke="url(#hRiverSoft)" stroke-width="1.6"/>
       <path d="{river_main}" stroke="url(#hRiverGrad)" stroke-width="2.2" opacity="0.52"/>
-      <path d="{river_main}" stroke="url(#hRiverGrad)" stroke-width="2.8" class="river-flow"/>
-      <path d="{river_upper}" stroke="{t['cyan']}" stroke-width="1.4" opacity="0.65" class="river-flow2"/>
+      <path d="{river_main}" pathLength="1000" stroke="url(#hRiverGrad)" stroke-width="2.8" class="river-flow"/>
+      <path d="{river_upper}" pathLength="1000" stroke="{t['cyan']}" stroke-width="1.4" opacity="0.65" class="river-flow2"/>
     </g>
 
-    <!-- Drifting River Light Sparks -->
-    <circle r="2.6" fill="{t['gold_soft']}" opacity="0.92">
-      <animateMotion dur="9.5s" repeatCount="indefinite" rotate="auto">
-        <mpath href="#hSparkPath1"/>
-      </animateMotion>
-    </circle>
-    <circle r="2.0" fill="{t['cyan']}" opacity="0.82">
-      <animateMotion dur="12.5s" begin="-4.2s" repeatCount="indefinite" rotate="auto">
-        <mpath href="#hSparkPath2"/>
-      </animateMotion>
-    </circle>
+    <!-- Drifting River Light Sparks (SMIL hidden cleanly under prefers-reduced-motion) -->
+    <g class="smil-motion">
+      <circle r="2.6" fill="{t['gold_soft']}" opacity="0.92">
+        <animateMotion dur="9.5s" repeatCount="indefinite" rotate="auto">
+          <mpath href="#hSparkPath1"/>
+        </animateMotion>
+      </circle>
+      <circle r="2.0" fill="{t['cyan']}" opacity="0.82">
+        <animateMotion dur="12.5s" begin="-4.2s" repeatCount="indefinite" rotate="auto">
+          <mpath href="#hSparkPath2"/>
+        </animateMotion>
+      </circle>
+    </g>
+    <g class="rm-static">
+      <circle cx="592" cy="268" r="2.6" fill="{t['gold_soft']}" opacity="0.92"/>
+      <circle cx="322" cy="274" r="2.0" fill="{t['cyan']}" opacity="0.82"/>
+    </g>
 
     <!-- Outlined Nanum Brush Signature tucked on Moonlit Ridge (Matches YouTube/LinkedIn Banners) -->
+    {sig_scrim_svg}
     <g transform="translate(658, 174) rotate(-3.2)">
       <g transform="scale(0.86)">
-        <path d="{sig_g['d']}" fill="{t['sig_gold']}" stroke="{sig_stroke}" stroke-width="2.2" paint-order="stroke"/>
+        <path d="{sig_g['d']}" fill="{t['sig_gold']}" {sig_stroke_attr}/>
       </g>
-      <g transform="translate(6, 27) scale(0.47, 0.56)">
+      <g transform="translate(6, 27) scale(0.47, 0.72)">
         <path d="{BRUSH_STROKE_D}" fill="url(#hBrushGrad)" opacity="0.95"/>
       </g>
       <g transform="translate(104, 38) scale(0.84)">
-        <path d="{site_g['d']}" fill="{t['sig_gold']}" stroke="{sig_stroke}" stroke-width="1.6" paint-order="stroke" opacity="0.96"/>
+        <path d="{site_g['d']}" fill="{t['sig_gold']}" {site_stroke_attr} opacity="0.96"/>
       </g>
     </g>
 
@@ -439,36 +504,23 @@ def render_hero(theme: str, stats: dict[str, Any], glyphs: dict[str, Any]) -> st
     <text x="91" y="52" font-family="{FONT_MONO}" font-size="10.8" font-weight="600" letter-spacing="1.6" fill="{t['muted']}">INDEPENDENT BUILDER · LOCAL-FIRST SOFTWARE &amp; AI</text>
 
     <!-- Bespoke Outlined Instrument Serif Display Name -->
-    <path d="{name_g['d']}" transform="translate(42, 74)" fill="{t['ink']}"/>
+    <path d="{name_g['d']}" transform="translate(42, 72)" fill="{t['ink']}"/>
     <g clip-path="url(#hNameClip)">
-      <rect x="42" y="68" width="96" height="60" fill="url(#hTitleSheen)" class="name-sheen"/>
+      <rect x="42" y="66" width="96" height="60" fill="url(#hTitleSheen)" class="name-sheen"/>
     </g>
 
-    <!-- Signature Tapered Gold Brush Accent -->
-    <g transform="translate(42, 128) scale(0.45, 0.55)">
+    <!-- Signature Tapered Gold Brush Accent (Matches final.html L88) -->
+    <g transform="translate(42, 123) scale(0.56, 0.92)">
       <path d="{BRUSH_STROKE_D}" fill="url(#hBrushGrad)"/>
     </g>
 
     <!-- Calm Plain-Voice Positioning Copy -->
-    <text x="42" y="162" font-family="{FONT_SANS}" font-size="14.5" font-weight="500" fill="{t['ink_soft']}">I build local-first desktop apps, web tools, and AI automations.</text>
+    <text x="42" y="162" font-family="{FONT_SANS}" font-size="14.6" font-weight="500" fill="{t['ink_soft']}">I build local-first desktop apps, web tools, and AI automations.</text>
     <text x="42" y="184" font-family="{FONT_SANS}" font-size="13.8" font-weight="400" fill="{t['muted']}">Documenting the real builds, and what broke along the way, on YouTube.</text>
 
     <!-- Live Metric Chips (Auto-Updated Daily by GitHub Actions) -->
     <g transform="translate(42, 208)">
-      <!-- Contributions -->
-      <rect x="0" y="0" width="166" height="30" rx="15" fill="{t['surface']}" stroke="{t['border_soft']}" stroke-width="1"/>
-      <circle cx="15" cy="15" r="3.5" fill="{t['cyan']}"/>
-      <text x="26" y="19.5" font-size="11.5"><tspan font-family="{FONT_MONO}" font-weight="700" fill="{t['ink']}">{esc(total_contribs)}</tspan><tspan dx="5" font-family="{FONT_SANS}" fill="{t['muted']}">contributions</tspan></text>
-
-      <!-- Releases -->
-      <rect x="176" y="0" width="116" height="30" rx="15" fill="{t['surface']}" stroke="{t['border_soft']}" stroke-width="1"/>
-      <circle cx="191" cy="15" r="3.5" fill="{t['gold']}"/>
-      <text x="202" y="19.5" font-size="11.5"><tspan font-family="{FONT_MONO}" font-weight="700" fill="{t['ink']}">{esc(total_rels)}</tspan><tspan dx="5" font-family="{FONT_SANS}" fill="{t['muted']}">releases</tspan></text>
-
-      <!-- Shipped Apps -->
-      <rect x="302" y="0" width="128" height="30" rx="15" fill="{t['surface']}" stroke="{t['border_soft']}" stroke-width="1"/>
-      <circle cx="317" cy="15" r="3.5" fill="{t['ember']}"/>
-      <text x="328" y="19.5" font-size="11.5"><tspan font-family="{FONT_MONO}" font-weight="700" fill="{t['ink']}">{esc(pinned_apps)}</tspan><tspan dx="5" font-family="{FONT_SANS}" fill="{t['muted']}">shipped apps</tspan></text>
+      {''.join(pills_svg)}
     </g>
 
     <!-- Subtle Top Specular Edge -->
@@ -493,20 +545,20 @@ def render_dock_pill(
     t = THEMES[theme]
     accent = t[accent_key]
     badge_bg = t[bg_key]
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 48" width="164" height="48" role="img" aria-label="{esc(aria)}">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 142 46" width="142" height="46" role="img" aria-label="{esc(aria)}">
   <defs>
     <linearGradient id="dBg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="{t['surface']}"/>
       <stop offset="100%" stop-color="{t['bg0']}"/>
     </linearGradient>
   </defs>
-  <rect x="0.5" y="0.5" width="163" height="47" rx="12" fill="url(#dBg)" stroke="{t['border']}" stroke-width="1"/>
-  <line x1="16" y1="1.2" x2="148" y2="1.2" stroke="{t['specular']}" stroke-width="1"/>
-  <rect x="9" y="10" width="28" height="28" rx="8" fill="{badge_bg}" stroke="{accent}" stroke-opacity="0.32" stroke-width="1"/>
-  <g transform="translate(15, 16)">{icon_svg}</g>
-  <text x="45" y="21.5" font-family="{FONT_SANS}" font-size="12" font-weight="600" fill="{t['ink']}">{esc(title)}</text>
-  <text x="45" y="35.5" font-family="{FONT_MONO}" font-size="9.6" fill="{t['muted']}">{esc(subtitle)}</text>
-  <path d="M 146 20 L 152 20 L 152 26 M 152 20 L 145 27" fill="none" stroke="{accent}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.82"/>
+  <rect x="0.5" y="0.5" width="141" height="45" rx="11" fill="url(#dBg)" stroke="{t['border']}" stroke-width="1"/>
+  <line x1="14" y1="1.2" x2="128" y2="1.2" stroke="{t['specular']}" stroke-width="1"/>
+  <rect x="8" y="10" width="26" height="26" rx="7.5" fill="{badge_bg}" stroke="{accent}" stroke-opacity="0.32" stroke-width="1"/>
+  <g transform="translate(13, 15)">{icon_svg}</g>
+  <text x="40" y="21" font-family="{FONT_SANS}" font-size="11.5" font-weight="600" fill="{t['ink']}">{esc(title)}</text>
+  <text x="40" y="34.5" font-family="{FONT_MONO}" font-size="8.6" fill="{t['muted']}">{esc(subtitle)}</text>
+  <path d="M 127 19 L 133 19 L 133 25 M 133 19 L 126 26" fill="none" stroke="{accent}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" opacity="0.82"/>
 </svg>
 '''
 
@@ -580,7 +632,7 @@ def render_divider(
   <rect x="4" y="12" width="4" height="20" rx="2" fill="url(#divGrad)"/>
   <path d="{g['d']}" transform="translate({title_x:.1f}, {title_y:.2f})" fill="{t['ink']}"/>
   <path d="{wave_d}" fill="none" stroke="{t['divider_line']}" stroke-width="1.2" stroke-linecap="round"/>
-  <path d="{wave_d}" fill="none" stroke="url(#divPulse)" stroke-width="2" stroke-linecap="round" class="div-flow"/>
+  <path d="{wave_d}" pathLength="650" fill="none" stroke="url(#divPulse)" stroke-width="2" stroke-linecap="round" class="div-flow"/>
   <text x="896" y="27.5" text-anchor="end" font-family="{FONT_MONO}" font-size="10.2" font-weight="600" letter-spacing="1.4" fill="{t['faint']}">{esc(right_label)}</text>
 </svg>
 '''
@@ -638,7 +690,7 @@ def render_silent_voice(theme: str, stats: dict[str, Any]) -> str:
       <rect x="0.5" y="0.5" width="839" height="214" rx="16"/>
     </clipPath>
     <clipPath id="svTextReveal">
-      <rect x="454" y="148" width="268" height="26" class="sv-reveal"/>
+      <rect x="454" y="152" width="256" height="24" class="sv-reveal"/>
     </clipPath>
   </defs>
 
@@ -646,7 +698,7 @@ def render_silent_voice(theme: str, stats: dict[str, Any]) -> str:
     .sv-bar {{ animation: svPulse 1.8s ease-in-out infinite; }}
     .sv-rec {{ animation: svRecBlink 1.8s ease-in-out infinite; }}
     .sv-ring {{ transform-origin: 620px 92px; animation: svRingOut 3.2s ease-out infinite; }}
-    .sv-reveal {{ transform-origin: 454px 160px; animation: svType 6.2s ease-in-out infinite; }}
+    .sv-reveal {{ transform-origin: 454px 164px; animation: svType 6.2s ease-in-out infinite; }}
     .sv-caret {{ animation: svCaretMove 6.2s ease-in-out infinite, svCaretBlink 0.9s steps(2, end) infinite; }}
     @keyframes svPulse {{
       0%, 100% {{ transform: scaleY(0.42); opacity: 0.78; }}
@@ -659,19 +711,19 @@ def render_silent_voice(theme: str, stats: dict[str, Any]) -> str:
     }}
     @keyframes svType {{
       0%, 34% {{ transform: scaleX(1); }}
-      40%, 45% {{ transform: scaleX(0.02); }}
+      40%, 46% {{ transform: scaleX(0); }}
       88%, 100% {{ transform: scaleX(1); }}
     }}
     @keyframes svCaretMove {{
-      0%, 34% {{ transform: translateX(262px); }}
-      40%, 45% {{ transform: translateX(0px); }}
-      88%, 100% {{ transform: translateX(262px); }}
+      0%, 34% {{ transform: translateX(256px); }}
+      40%, 46% {{ transform: translateX(0px); }}
+      88%, 100% {{ transform: translateX(256px); }}
     }}
     @keyframes svCaretBlink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0.15; }} }}
     {REDUCED_MOTION_CSS}
     @media (prefers-reduced-motion: reduce) {{
       .sv-reveal {{ transform: scaleX(1); }}
-      .sv-caret {{ transform: translateX(262px); opacity: 1; }}
+      .sv-caret {{ transform: translateX(256px); opacity: 1; }}
     }}
   </style>
 
@@ -702,7 +754,7 @@ def render_silent_voice(theme: str, stats: dict[str, Any]) -> str:
     {chips}
 
     <line x1="28" y1="166" x2="398" y2="166" stroke="{t['divider_line']}" stroke-width="1"/>
-    <text x="28" y="188" font-family="{FONT_MONO}" font-size="10.8" fill="{t['muted']}">{esc(meta)}</text>
+    <text x="28" y="188" font-family="{FONT_MONO}" font-size="10.2" fill="{t['muted']}">{esc(meta)}</text>
     <text x="398" y="188" text-anchor="end" font-family="{FONT_SANS}" font-size="11.8" font-weight="600" fill="{t['ember']}">Explore ↗</text>
 
     <!-- RIGHT ANIMATED LIVE STAGE -->
@@ -731,9 +783,9 @@ def render_silent_voice(theme: str, stats: dict[str, Any]) -> str:
       <rect x="438" y="138" width="366" height="44" rx="9" fill="#141824" stroke="#252B3D" stroke-width="1"/>
       <text x="454" y="152" font-family="{FONT_MONO}" font-size="8.2" font-weight="600" letter-spacing="1.1" fill="#747C94">LIVE TRANSCRIPT · ZERO CLOUD</text>
       <g clip-path="url(#svTextReveal)">
-        <text x="454" y="170" font-family="{FONT_MONO}" font-size="11.5" font-weight="500" fill="#F4F1EA">Fast local voice notes, zero cloud lag.</text>
+        <text x="454" y="170" font-family="{FONT_MONO}" font-size="11.3" font-weight="500" fill="#F4F1EA" textLength="254" lengthAdjust="spacing">Fast local voice notes, zero cloud lag.</text>
       </g>
-      <rect x="455" y="158" width="2.2" height="14" rx="1" fill="#FDBA74" class="sv-caret"/>
+      <rect x="456" y="158" width="2.2" height="14" rx="1" fill="#FDBA74" class="sv-caret"/>
     </g>
   </g>
 
@@ -786,51 +838,51 @@ def render_skyshot(theme: str, stats: dict[str, Any]) -> str:
   </defs>
 
   <style>
-    .sk-beam {{ animation: skSweep 6.4s ease-in-out -2.4s infinite; }}
-    .sk-flash1 {{ animation: skFlashOne 6.4s ease-in-out -2.4s infinite; }}
-    .sk-redact1 {{ animation: skBarOne 6.4s ease-in-out -2.4s infinite; }}
-    .sk-flash2 {{ animation: skFlashTwo 6.4s ease-in-out -2.4s infinite; }}
-    .sk-redact2 {{ animation: skBarTwo 6.4s ease-in-out -2.4s infinite; }}
-    .sk-toast {{ animation: skToastShow 6.4s ease-in-out -2.4s infinite; }}
+    .sk-beam {{ animation: skSweep 6.4s linear -2.4s infinite; }}
+    .sk-flash1 {{ animation: skFlashOne 6.4s linear -2.4s infinite; }}
+    .sk-redact1 {{ animation: skBarOne 6.4s linear -2.4s infinite; }}
+    .sk-flash2 {{ animation: skFlashTwo 6.4s linear -2.4s infinite; }}
+    .sk-redact2 {{ animation: skBarTwo 6.4s linear -2.4s infinite; }}
+    .sk-toast {{ animation: skToastShow 6.4s ease-out -2.4s infinite; }}
     .sk-frame {{ animation: skBracketPulse 6.4s ease-in-out -2.4s infinite; }}
     @keyframes skSweep {{
-      0%, 8% {{ transform: translateY(-28px); opacity: 0; }}
-      14% {{ opacity: 1; }}
-      58% {{ transform: translateY(122px); opacity: 1; }}
-      66%, 100% {{ transform: translateY(130px); opacity: 0; }}
+      0%, 8% {{ transform: translateY(-4px); opacity: 0; }}
+      10% {{ transform: translateY(0px); opacity: 1; }}
+      58% {{ transform: translateY(120px); opacity: 1; }}
+      64%, 100% {{ transform: translateY(126px); opacity: 0; }}
     }}
     @keyframes skFlashOne {{
-      0%, 22% {{ opacity: 0; }}
-      26%, 32% {{ opacity: 0.92; }}
-      36%, 100% {{ opacity: 0; }}
+      0%, 23% {{ opacity: 0; }}
+      25.5%, 31% {{ opacity: 1; }}
+      33.5%, 100% {{ opacity: 0; }}
     }}
     @keyframes skBarOne {{
       0%, 31% {{ opacity: 0; }}
-      35%, 88% {{ opacity: 1; }}
+      33.5%, 89% {{ opacity: 1; }}
       95%, 100% {{ opacity: 0; }}
     }}
     @keyframes skFlashTwo {{
-      0%, 40% {{ opacity: 0; }}
-      44%, 50% {{ opacity: 0.92; }}
-      54%, 100% {{ opacity: 0; }}
+      0%, 41% {{ opacity: 0; }}
+      43%, 48.5% {{ opacity: 1; }}
+      51%, 100% {{ opacity: 0; }}
     }}
     @keyframes skBarTwo {{
-      0%, 49% {{ opacity: 0; }}
-      53%, 88% {{ opacity: 1; }}
+      0%, 48.5% {{ opacity: 0; }}
+      51%, 89% {{ opacity: 1; }}
       95%, 100% {{ opacity: 0; }}
     }}
     @keyframes skToastShow {{
-      0%, 54% {{ opacity: 0; transform: translateY(4px); }}
-      62%, 86% {{ opacity: 1; transform: translateY(0); }}
+      0%, 52% {{ opacity: 0; transform: translateY(4px); }}
+      58%, 87% {{ opacity: 1; transform: translateY(0); }}
       94%, 100% {{ opacity: 0; transform: translateY(4px); }}
     }}
     @keyframes skBracketPulse {{
       0%, 100% {{ opacity: 0.72; }}
-      25%, 55% {{ opacity: 1; }}
+      24%, 54% {{ opacity: 1; }}
     }}
     {REDUCED_MOTION_CSS}
     @media (prefers-reduced-motion: reduce) {{
-      .sk-beam {{ transform: translateY(62px); opacity: 0.85; }}
+      .sk-beam {{ transform: translateY(60px); opacity: 0.85; }}
       .sk-redact1, .sk-redact2, .sk-toast {{ opacity: 1; transform: none; }}
       .sk-flash1, .sk-flash2 {{ opacity: 0; }}
     }}
@@ -861,7 +913,7 @@ def render_skyshot(theme: str, stats: dict[str, Any]) -> str:
     {chips}
 
     <line x1="28" y1="166" x2="398" y2="166" stroke="{t['divider_line']}" stroke-width="1"/>
-    <text x="28" y="188" font-family="{FONT_MONO}" font-size="10.8" fill="{t['muted']}">{esc(meta)}</text>
+    <text x="28" y="188" font-family="{FONT_MONO}" font-size="10.2" fill="{t['muted']}">{esc(meta)}</text>
     <text x="398" y="188" text-anchor="end" font-family="{FONT_SANS}" font-size="11.8" font-weight="600" fill="{t['cyan']}">Explore ↗</text>
 
     <!-- RIGHT ANIMATED LIVE STAGE -->
@@ -894,45 +946,49 @@ def render_skyshot(theme: str, stats: dict[str, Any]) -> str:
       </g>
       <text x="786" y="70" text-anchor="end" font-family="{FONT_MONO}" font-size="8.5" fill="#5D8496">840 × 520</text>
 
-      <!-- Config Rows Inside Capture -->
-      <text x="460" y="81" font-family="{FONT_MONO}" font-size="10.8" fill="#6F93A4">MODE     =</text>
-      <text x="536" y="81" font-family="{FONT_MONO}" font-size="10.8" fill="#82D3E3">"local-offline"</text>
+      <!-- Config Rows Inside Capture (Aligned Key / Operator / Value Columns) -->
+      <text x="458" y="76" font-family="{FONT_MONO}" font-size="10.5" fill="#6F93A4">MODE</text>
+      <text x="518" y="76" font-family="{FONT_MONO}" font-size="10.5" fill="#6F93A4">=</text>
+      <text x="532" y="76" font-family="{FONT_MONO}" font-size="10.5" fill="#82D3E3">"local-offline"</text>
 
-      <text x="460" y="106" font-family="{FONT_MONO}" font-size="10.8" fill="#6F93A4">API_KEY  =</text>
-      <text x="536" y="106" font-family="{FONT_MONO}" font-size="10.8" fill="#FFD49A">sk_live_94xK8m2Q7p</text>
-      <!-- Coral Alert Flash + Solid Black Redact Bar (Secret 1) -->
-      <rect x="532" y="93" width="154" height="18" rx="4" fill="#FF5D5D" class="sk-flash1"/>
+      <text x="458" y="98" font-family="{FONT_MONO}" font-size="10.5" fill="#6F93A4">API_KEY</text>
+      <text x="518" y="98" font-family="{FONT_MONO}" font-size="10.5" fill="#6F93A4">=</text>
+      <text x="532" y="98" font-family="{FONT_MONO}" font-size="10.5" fill="#FFD49A">sk_live_94xK8m2Q7p</text>
+      <!-- Coral Alert Detection Frame + Solid Black Redact Bar (Secret 1) -->
+      <rect x="528" y="86" width="154" height="17" rx="4" fill="rgba(255,93,93,0.28)" stroke="#FF5D5D" stroke-width="1.5" class="sk-flash1"/>
       <g class="sk-redact1">
-        <rect x="532" y="93" width="154" height="18" rx="4" fill="#020508" stroke="#82D3E3" stroke-opacity="0.55" stroke-width="1"/>
-        <text x="609" y="105.2" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.5" font-weight="700" letter-spacing="1.2" fill="#82D3E3">REDACTED</text>
+        <rect x="528" y="86" width="154" height="17" rx="4" fill="#020508" stroke="#82D3E3" stroke-opacity="0.58" stroke-width="1"/>
+        <text x="605" y="97.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.4" font-weight="700" letter-spacing="1.2" fill="#82D3E3">REDACTED</text>
       </g>
 
-      <text x="460" y="131" font-family="{FONT_MONO}" font-size="10.8" fill="#6F93A4">OCR_LANG =</text>
-      <text x="536" y="131" font-family="{FONT_MONO}" font-size="10.8" fill="#82D3E3">"en-us · instant"</text>
+      <text x="458" y="120" font-family="{FONT_MONO}" font-size="10.5" fill="#6F93A4">OCR_LANG</text>
+      <text x="518" y="120" font-family="{FONT_MONO}" font-size="10.5" fill="#6F93A4">=</text>
+      <text x="532" y="120" font-family="{FONT_MONO}" font-size="10.5" fill="#82D3E3">"en-us · instant"</text>
 
-      <text x="460" y="156" font-family="{FONT_MONO}" font-size="10.8" fill="#6F93A4">GH_TOKEN =</text>
-      <text x="536" y="156" font-family="{FONT_MONO}" font-size="10.8" fill="#FFD49A">ghp_82vP9qR4nT6w</text>
-      <!-- Coral Alert Flash + Solid Black Redact Bar (Secret 2) -->
-      <rect x="532" y="143" width="154" height="18" rx="4" fill="#FF5D5D" class="sk-flash2"/>
+      <text x="458" y="142" font-family="{FONT_MONO}" font-size="10.5" fill="#6F93A4">GH_TOKEN</text>
+      <text x="518" y="142" font-family="{FONT_MONO}" font-size="10.5" fill="#6F93A4">=</text>
+      <text x="532" y="142" font-family="{FONT_MONO}" font-size="10.5" fill="#FFD49A">ghp_82vP9qR4nT6w</text>
+      <!-- Coral Alert Detection Frame + Solid Black Redact Bar (Secret 2) -->
+      <rect x="528" y="130" width="154" height="17" rx="4" fill="rgba(255,93,93,0.28)" stroke="#FF5D5D" stroke-width="1.5" class="sk-flash2"/>
       <g class="sk-redact2">
-        <rect x="532" y="143" width="154" height="18" rx="4" fill="#020508" stroke="#82D3E3" stroke-opacity="0.55" stroke-width="1"/>
-        <text x="609" y="155.2" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.5" font-weight="700" letter-spacing="1.2" fill="#82D3E3">REDACTED</text>
+        <rect x="528" y="130" width="154" height="17" rx="4" fill="#020508" stroke="#82D3E3" stroke-opacity="0.58" stroke-width="1"/>
+        <text x="605" y="141.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.4" font-weight="700" letter-spacing="1.2" fill="#82D3E3">REDACTED</text>
       </g>
 
       <!-- Sweeping Cyan Laser Scan Curtain (clipped cleanly inside code window) -->
       <g clip-path="url(#skScanArea)">
         <g class="sk-beam">
-          <rect x="444" y="34" width="354" height="26" fill="url(#skBeamTrail)"/>
-          <line x1="444" y1="60" x2="798" y2="60" stroke="#82D3E3" stroke-width="2"/>
-          <line x1="690" y1="60" x2="792" y2="60" stroke="#FFB53C" stroke-width="2" opacity="0.85"/>
+          <rect x="444" y="30" width="354" height="26" fill="url(#skBeamTrail)"/>
+          <line x1="444" y1="56" x2="798" y2="56" stroke="#82D3E3" stroke-width="2"/>
+          <line x1="690" y1="56" x2="792" y2="56" stroke="#FFB53C" stroke-width="2" opacity="0.85"/>
         </g>
       </g>
 
-      <!-- Completion Toast Pill -->
+      <!-- Completion Toast Pill (Clean 9px gap below Secret 2 Redact Bar) -->
       <g class="sk-toast">
-        <rect x="646" y="160" width="142" height="16" rx="8" fill="#0F232F" stroke="#FFB53C" stroke-opacity="0.65" stroke-width="1"/>
-        <circle cx="656" cy="168" r="2.6" fill="#FFB53C"/>
-        <text x="664" y="171.2" font-family="{FONT_MONO}" font-size="8.2" font-weight="700" fill="#FFD49A">2 SECRETS MASKED</text>
+        <rect x="644" y="156" width="144" height="17" rx="8.5" fill="#0F232F" stroke="#FFB53C" stroke-opacity="0.68" stroke-width="1"/>
+        <circle cx="654" cy="164.5" r="2.6" fill="#FFB53C"/>
+        <text x="662" y="167.7" font-family="{FONT_MONO}" font-size="8.2" font-weight="700" fill="#FFD49A">2 SECRETS MASKED</text>
       </g>
     </g>
   </g>
@@ -1148,26 +1204,41 @@ def render_studio_cards(theme: str, stats: dict[str, Any]) -> dict[str, str]:
       <rect x="321" y="79" width="12" height="29" rx="3" fill="#8B5CF6" opacity="0.92"/>
       <rect x="339" y="66" width="12" height="42" rx="3" fill="#FBBF24" opacity="0.94"/>
       <rect x="357" y="52" width="14" height="56" rx="3.5" fill="#F87171" class="br-peak"/>
+      <circle cx="364" cy="52" r="7" fill="none" stroke="#FBBF24" stroke-width="1.4" class="br-hit"/>
 
-      <!-- Launching Ember Orb -->
-      <circle r="4.2" fill="#FBBF24" stroke="#FFFBEB" stroke-width="1">
-        <animateMotion dur="3.4s" begin="-1.3s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.22 0.78 0.35 1">
-          <mpath href="#brArc"/>
-        </animateMotion>
-      </circle>
+      <!-- Launching Ember Orb (SMIL hidden cleanly under prefers-reduced-motion) -->
+      <g class="smil-motion">
+        <circle r="4.2" fill="#FBBF24" stroke="#FFFBEB" stroke-width="1">
+          <animateMotion dur="3.4s" begin="-1.3s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.22 0.78 0.35 1">
+            <mpath href="#brArc"/>
+          </animateMotion>
+        </circle>
+      </g>
+      <g class="rm-static">
+        <circle cx="322" cy="59" r="4.2" fill="#FBBF24" stroke="#FFFBEB" stroke-width="1"/>
+      </g>
 
       <!-- Tiny Swimming Ink Koi Along Quiet Current -->
       <path d="M 278 126 Q 329 114, 380 128" fill="none" stroke="#6366F1" stroke-opacity="0.26" stroke-width="1.2"/>
-      <g>
-        <path d="M -5 0 C -2 -2.6, 2 -2.6, 5 0 C 2 2.6, -2 2.6, -5 0 Z M -5 0 L -8.2 -2.4 L -7.4 0 L -8.2 2.4 Z" fill="#F87171" opacity="0.9"/>
-        <animateMotion dur="6.2s" begin="-2.6s" repeatCount="indefinite" rotate="auto">
-          <mpath href="#brKoiPath"/>
-        </animateMotion>
+      <g class="smil-motion">
+        <g>
+          <path d="M -5 0 C -2 -2.6, 2 -2.6, 5 0 C 2 2.6, -2 2.6, -5 0 Z M -5 0 L -8.2 -2.4 L -7.4 0 L -8.2 2.4 Z" fill="#F87171" opacity="0.9"/>
+          <animateMotion dur="6.2s" begin="-2.6s" repeatCount="indefinite" rotate="auto">
+            <mpath href="#brKoiPath"/>
+          </animateMotion>
+        </g>
+      </g>
+      <g class="rm-static">
+        <g transform="translate(329, 120)">
+          <path d="M -5 0 C -2 -2.6, 2 -2.6, 5 0 C 2 2.6, -2 2.6, -5 0 Z M -5 0 L -8.2 -2.4 L -7.4 0 L -8.2 2.4 Z" fill="#F87171" opacity="0.9"/>
+        </g>
       </g>
     '''
     br_css = (
-        ".br-peak { animation: brTowerHit 3.4s ease-in-out infinite; }\n"
-        "@keyframes brTowerHit { 0%, 78%, 100% { opacity: 0.88; } 88% { opacity: 1; } }"
+        ".br-peak { animation: brTowerHit 3.4s ease-out -1.3s infinite; }\n"
+        ".br-hit { opacity: 0; transform-origin: 364px 52px; animation: brImpact 3.4s ease-out -1.3s infinite; }\n"
+        "@keyframes brTowerHit { 0%, 84% { opacity: 0.86; } 96%, 100% { opacity: 1; } }\n"
+        "@keyframes brImpact { 0%, 88% { transform: scale(0.5); opacity: 0; } 96% { transform: scale(1.2); opacity: 0.85; } 100% { transform: scale(1.7); opacity: 0; } }"
     )
     br_svg = render_studio_card(
         theme=theme,
@@ -1176,7 +1247,7 @@ def render_studio_cards(theme: str, stats: dict[str, Any]) -> dict[str, str]:
         line1="Slingshot effort slider and quota",
         line2="chips built for Antigravity.",
         chips=[("Node.js", 56), ("CDP Sidecar", 78), ("Plugin", 48)],
-        footer_meta="Antigravity Plugin",
+        footer_meta=repo_meta_line(stats, "bright-rainbow", "Antigravity Plugin"),
         accent=br_accent,
         accent_soft=br_soft,
         icon_bg="#1F1722",
@@ -1251,10 +1322,24 @@ def render_studio_cards(theme: str, stats: dict[str, Any]) -> dict[str, str]:
     }
 
 
+def largest_remainder_percents(values: list[int]) -> list[int]:
+    """Return integer percentages summing cleanly to 100 (or all 0 if sum is 0)."""
+    total = sum(values)
+    if total <= 0:
+        return [0 for _ in values]
+    exact = [(v / total) * 100.0 for v in values]
+    floors = [int(math.floor(x)) for x in exact]
+    remainder = 100 - sum(floors)
+    order = sorted(range(len(values)), key=lambda i: -(exact[i] - floors[i]))
+    for idx in order[:remainder]:
+        floors[idx] += 1
+    return floors
+
+
 def render_river(theme: str, stats: dict[str, Any]) -> str:
     t = THEMES[theme]
     contribs = stats["contributions"]
-    weeks = contribs.get("weeks") or []
+    weeks = list(contribs.get("weeks") or [])
     total_c = fmt_int(contribs.get("total", 0))
     active_d = fmt_int(contribs.get("active_days", 0))
     peak_info = contribs.get("peak_day") or {"date": "", "count": 0}
@@ -1262,16 +1347,18 @@ def render_river(theme: str, stats: dict[str, Any]) -> str:
     peak_date_str = fmt_short_date(str(peak_info.get("date") or ""))
     total_rels = fmt_int(stats["summary"]["pinned_releases"])
 
-    # Chart bounding area
+    # Chart bounding area (vertical budget guarantees peak pill NEVER touches KPIs or peak dot/beacon)
     x0, x1 = 34.0, 866.0
-    baseline_y = 158.0
-    max_up = 84.0
+    baseline_y = 168.0
+    max_up = 74.0
     min_up = 5.5
 
     if not weeks:
         weeks = [{"week_start": "", "total": 0, "max_day": 0} for _ in range(12)]
+    elif len(weeks) == 1:
+        weeks = [weeks[0], dict(weeks[0])]
 
-    # Lightly smooth weekly values (0.2*prev + 0.6*curr + 0.2*next) so river flows organically
+    # Lightly smooth weekly values (0.18*prev + 0.64*curr + 0.18*next) so river flows organically
     raw_vals = [max(0, int(w.get("total") or 0)) for w in weeks]
     n_w = len(raw_vals)
     smooth_vals: list[float] = []
@@ -1293,38 +1380,44 @@ def render_river(theme: str, stats: dict[str, Any]) -> str:
             norm = 0.0
         amp = min_up + norm * (max_up - min_up)
         top_pts.append((px, baseline_y - amp))
-        ref_pts.append((px, baseline_y + amp * 0.28))
+        ref_pts.append((px, baseline_y + amp * 0.27))
 
     crest_d = catmull_rom_path(top_pts, tension=0.20)
     area_d = f"{crest_d} L {x1:.2f} {baseline_y:.2f} L {x0:.2f} {baseline_y:.2f} Z"
     ref_curve = catmull_rom_path(ref_pts, tension=0.20)
     ref_area_d = f"{ref_curve} L {x1:.2f} {baseline_y:.2f} L {x0:.2f} {baseline_y:.2f} Z"
 
-    # Locate peak week (either week containing peak_day date, or max weekly total)
-    peak_idx = n_w - 1
+    # Locate peak week strictly matching peak_day within [week_start, week_start + 7d), else max weekly total
+    peak_idx = max(range(n_w), key=lambda i: raw_vals[i]) if max_s > 0 else n_w - 1
     peak_iso = str(peak_info.get("date") or "")
     if peak_iso and n_w > 0:
-        best_match = -1
-        for i, w in enumerate(weeks):
-            ws = str(w.get("week_start") or "")
-            if ws and ws <= peak_iso:
-                best_match = i
-        if best_match >= 0:
-            peak_idx = best_match
-    elif max_s > 0:
-        peak_idx = max(range(n_w), key=lambda i: raw_vals[i])
+        try:
+            peak_dt = datetime.strptime(peak_iso[:10], "%Y-%m-%d")
+            for i, w in enumerate(weeks):
+                ws = str(w.get("week_start") or "")
+                if not ws:
+                    continue
+                try:
+                    w_dt = datetime.strptime(ws[:10], "%Y-%m-%d")
+                except ValueError:
+                    continue
+                if w_dt <= peak_dt < w_dt + timedelta(days=7):
+                    peak_idx = i
+                    break
+        except ValueError:
+            pass
 
     peak_x, peak_y = top_pts[peak_idx]
-    # Auto-position peak callout pill so it NEVER overflows left or right edge
-    pill_w = 136.0
-    if peak_x + pill_w / 2 > 860:
-        pill_x = 860.0 - pill_w
-    elif peak_x - pill_w / 2 < 36:
-        pill_x = 36.0
-    else:
-        pill_x = peak_x - pill_w / 2
-    pill_y = max(62.0, peak_y - 31.0)
     peak_label = f"Peak · {peak_cnt}" + (f" ({peak_date_str})" if peak_date_str else "")
+    pill_w = round(max(130.0, len(peak_label) * 6.3 + 24.0), 1)
+    pill_h = 20.0
+    pill_x = round(max(34.0, min(866.0 - pill_w, peak_x - pill_w / 2.0)), 1)
+    # peak_y >= 94.0, so pill_y <= 56.0 -> pill bottom <= 76.0 -> always >= 18px above peak dot & >= 9px above beacon
+    pill_y = round(max(54.0, peak_y - 38.0), 1)
+
+    # Static reduced-motion spark positions directly on the computed curve
+    s1_pt = top_pts[max(0, min(n_w - 1, int(n_w * 0.35)))]
+    s2_pt = top_pts[max(0, min(n_w - 1, int(n_w * 0.72)))]
 
     # Month axis ticks derived from actual GraphQL week dates
     month_ticks: list[str] = []
@@ -1348,8 +1441,8 @@ def render_river(theme: str, stats: dict[str, Any]) -> str:
             px = x0 + (i / max(1, n_w - 1)) * (x1 - x0)
             if px - last_label_x >= 62.0 and px <= 845.0:
                 month_ticks.append(
-                    f'<line x1="{px:.1f}" y1="68" x2="{px:.1f}" y2="182" stroke="{t["river_grid"]}" stroke-width="1"/>'
-                    f'<text x="{px:.1f}" y="198" font-family="{FONT_MONO}" font-size="9.5" fill="{t["faint"]}">{dt.strftime("%b")}</text>'
+                    f'<line x1="{px:.1f}" y1="78" x2="{px:.1f}" y2="190" stroke="{t["river_grid"]}" stroke-width="1"/>'
+                    f'<text x="{px:.1f}" y="204" font-family="{FONT_MONO}" font-size="9.5" fill="{t["faint"]}">{dt.strftime("%b")}</text>'
                 )
                 last_label_x = px
             last_month = mk
@@ -1365,20 +1458,28 @@ def render_river(theme: str, stats: dict[str, Any]) -> str:
     lang_map = {str(x["name"]): int(x["bytes"]) for x in (stats.get("languages") or [])}
     lang_items = [(name, lang_map.get(name, 0), col) for name, col in core_order if lang_map.get(name, 0) > 0]
     if not lang_items:
-        # Fallback to whatever top 4 languages exist, or placeholder
         for x in (stats.get("languages") or [])[:4]:
             lang_items.append((str(x["name"]), int(x["bytes"]), str(x.get("color") or t["cyan"])))
     total_lang_bytes = sum(b for _, b, _ in lang_items)
 
     bar_x = 34.0
     bar_w = 832.0
-    bar_y = 212.0
+    bar_y = 218.0
     bar_segs: list[str] = []
     legend_svg: list[str] = []
     if total_lang_bytes > 0:
+        percents = largest_remainder_percents([b for _, b, _ in lang_items])
+        # Compute dynamic gap so legend NEVER reaches "AUTO-SYNCED DAILY" at x~755
+        item_widths = [
+            13.0 + len(lname) * 6.4 + len(f"{fmt_bytes(lbytes)} ({pct}%)") * 6.2
+            for (lname, lbytes, _), pct in zip(lang_items, percents)
+        ]
+        avail_for_gaps = max(24.0, 710.0 - sum(item_widths))
+        leg_gap = min(22.0, avail_for_gaps / max(1, len(lang_items) - 1))
+
         cur_x = bar_x
         leg_x = 34.0
-        for idx, (lname, lbytes, lcol) in enumerate(lang_items):
+        for idx, ((lname, lbytes, lcol), pct) in enumerate(zip(lang_items, percents)):
             seg_w = (lbytes / total_lang_bytes) * bar_w
             gap = 3.0 if idx < len(lang_items) - 1 else 0.0
             draw_w = max(4.0, seg_w - gap)
@@ -1386,35 +1487,34 @@ def render_river(theme: str, stats: dict[str, Any]) -> str:
                 f'<rect x="{cur_x:.1f}" y="{bar_y:.1f}" width="{draw_w:.1f}" height="7" rx="3.5" fill="{lcol}"/>'
             )
             cur_x += seg_w
-            pct = round((lbytes / total_lang_bytes) * 100)
             stat_txt = f"{fmt_bytes(lbytes)} ({pct}%)"
             legend_svg.append(
-                f'<circle cx="{leg_x + 4:.1f}" cy="236" r="3.4" fill="{lcol}"/>'
-                f'<text x="{leg_x + 13:.1f}" y="239.5">'
+                f'<circle cx="{leg_x + 4:.1f}" cy="242" r="3.4" fill="{lcol}"/>'
+                f'<text x="{leg_x + 13:.1f}" y="245.5">'
                 f'<tspan font-family="{FONT_SANS}" font-size="11" font-weight="600" fill="{t["ink_soft"]}">{esc(lname)}</tspan>'
                 f'<tspan dx="6" font-family="{FONT_MONO}" font-size="10.2" fill="{t["muted"]}">{esc(stat_txt)}</tspan>'
                 f'</text>'
             )
-            leg_x += 13 + len(lname) * 6.4 + len(stat_txt) * 6.3 + 22
+            leg_x += item_widths[idx] + leg_gap
     else:
         bar_segs.append(
             f'<rect x="{bar_x:.1f}" y="{bar_y:.1f}" width="{bar_w:.1f}" height="7" rx="3.5" fill="{t["divider_line"]}"/>'
         )
         legend_svg.append(
-            f'<text x="34" y="239.5" font-family="{FONT_MONO}" font-size="10.2" fill="{t["muted"]}">Pinned repository language breakdown pending</text>'
+            f'<text x="34" y="245.5" font-family="{FONT_MONO}" font-size="10.2" fill="{t["muted"]}">Pinned repository language breakdown pending</text>'
         )
 
     peak_callout_svg = ""
     if peak_cnt > 0:
         peak_callout_svg = f'''
-      <line x1="{peak_x:.1f}" y1="{pill_y + 20:.1f}" x2="{peak_x:.1f}" y2="{baseline_y:.1f}" stroke="{t['gold']}" stroke-opacity="0.48" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="{peak_x:.1f}" y1="{pill_y + pill_h:.1f}" x2="{peak_x:.1f}" y2="{baseline_y:.1f}" stroke="{t['gold']}" stroke-opacity="0.52" stroke-width="1" stroke-dasharray="3 3"/>
       <circle cx="{peak_x:.1f}" cy="{peak_y:.1f}" r="9" fill="none" stroke="{t['gold']}" stroke-width="1.3" class="rv-beacon"/>
       <circle cx="{peak_x:.1f}" cy="{peak_y:.1f}" r="3.8" fill="{t['gold']}" stroke="{t['bg0']}" stroke-width="1.4"/>
-      <rect x="{pill_x:.1f}" y="{pill_y:.1f}" width="{pill_w:.1f}" height="21" rx="10.5" fill="{t['surface']}" stroke="{t['gold_bd']}" stroke-width="1"/>
-      <text x="{pill_x + pill_w / 2:.1f}" y="{pill_y + 14:.1f}" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{t['gold']}">{esc(peak_label)}</text>
+      <rect x="{pill_x:.1f}" y="{pill_y:.1f}" width="{pill_w:.1f}" height="{pill_h:.1f}" rx="10" fill="{t['surface']}" stroke="{t['gold_bd']}" stroke-width="1"/>
+      <text x="{pill_x + pill_w / 2:.1f}" y="{pill_y + 13.5:.1f}" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.4" font-weight="700" fill="{t['gold']}">{esc(peak_label)}</text>
         '''
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 258" width="900" height="258" role="img" aria-label="Live 52-week GitHub Contribution River: {esc(total_c)} contributions across {esc(active_d)} active days">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 264" width="900" height="264" role="img" aria-label="Live 52-week GitHub Contribution River: {esc(total_c)} contributions across {esc(active_d)} active days">
   <defs>
     <linearGradient id="rvBg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="{t['bg0']}"/>
@@ -1438,41 +1538,41 @@ def render_river(theme: str, stats: dict[str, Any]) -> str:
       <stop offset="100%" stop-color="{t['ember']}"/>
     </linearGradient>
     <clipPath id="rvClip">
-      <rect x="0.5" y="0.5" width="899" height="257" rx="16"/>
+      <rect x="0.5" y="0.5" width="899" height="263" rx="16"/>
     </clipPath>
     <path id="rvCrestPath" d="{crest_d}"/>
   </defs>
 
   <style>
-    .rv-sheen {{ stroke-dasharray: 160 760; animation: rvGlide 6.8s linear infinite; }}
+    .rv-sheen {{ stroke-dasharray: 160 840; animation: rvGlide 6.8s linear infinite; }}
     .rv-beacon {{ transform-origin: {peak_x:.1f}px {peak_y:.1f}px; animation: rvPulse 2.8s ease-out infinite; }}
-    @keyframes rvGlide {{ from {{ stroke-dashoffset: 920; }} to {{ stroke-dashoffset: 0; }} }}
+    @keyframes rvGlide {{ from {{ stroke-dashoffset: 1000; }} to {{ stroke-dashoffset: 0; }} }}
     @keyframes rvPulse {{ 0% {{ transform: scale(0.7); opacity: 0.85; }} 100% {{ transform: scale(1.9); opacity: 0; }} }}
     {REDUCED_MOTION_CSS}
   </style>
 
   <g clip-path="url(#rvClip)">
-    <rect width="900" height="258" fill="url(#rvBg)"/>
+    <rect width="900" height="264" fill="url(#rvBg)"/>
     <line x1="24" y1="1.2" x2="876" y2="1.2" stroke="{t['specular']}" stroke-width="1"/>
 
     <!-- Header Row -->
-    <circle cx="38" cy="31" r="3.5" fill="{t['cyan']}"/>
-    <text x="50" y="34.5" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="{t['ink_soft']}">52-WEEK ACTIVITY FLOW</text>
-    <text x="50" y="50" font-family="{FONT_MONO}" font-size="9.5" letter-spacing="1.1" fill="{t['faint']}">{esc(span_label)}</text>
+    <circle cx="38" cy="27" r="3.5" fill="{t['cyan']}"/>
+    <text x="50" y="30.5" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="{t['ink_soft']}">52-WEEK ACTIVITY FLOW</text>
+    <text x="50" y="45.5" font-family="{FONT_MONO}" font-size="9.5" letter-spacing="1.1" fill="{t['faint']}">{esc(span_label)}</text>
 
     <!-- 4 Live KPI Callouts -->
-    <g transform="translate(476, 20)">
-      <text x="0" y="17" font-family="{FONT_MONO}" font-size="17" font-weight="700" fill="{t['ink']}">{esc(total_c)}</text>
-      <text x="0" y="31" font-family="{FONT_SANS}" font-size="10.2" fill="{t['muted']}">contributions</text>
+    <g transform="translate(476, 16)">
+      <text x="0" y="16" font-family="{FONT_MONO}" font-size="17" font-weight="700" fill="{t['ink']}">{esc(total_c)}</text>
+      <text x="0" y="30" font-family="{FONT_SANS}" font-size="10.2" fill="{t['muted']}">contributions</text>
 
-      <text x="112" y="17" font-family="{FONT_MONO}" font-size="17" font-weight="700" fill="{t['cyan']}">{esc(active_d)}</text>
-      <text x="112" y="31" font-family="{FONT_SANS}" font-size="10.2" fill="{t['muted']}">active days</text>
+      <text x="112" y="16" font-family="{FONT_MONO}" font-size="17" font-weight="700" fill="{t['cyan']}">{esc(active_d)}</text>
+      <text x="112" y="30" font-family="{FONT_SANS}" font-size="10.2" fill="{t['muted']}">active days</text>
 
-      <text x="218" y="17" font-family="{FONT_MONO}" font-size="17" font-weight="700" fill="{t['gold']}">{esc(peak_cnt)}</text>
-      <text x="218" y="31" font-family="{FONT_SANS}" font-size="10.2" fill="{t['muted']}">best day</text>
+      <text x="218" y="16" font-family="{FONT_MONO}" font-size="17" font-weight="700" fill="{t['gold']}">{esc(peak_cnt)}</text>
+      <text x="218" y="30" font-family="{FONT_SANS}" font-size="10.2" fill="{t['muted']}">best day</text>
 
-      <text x="308" y="17" font-family="{FONT_MONO}" font-size="17" font-weight="700" fill="{t['ember']}">{esc(total_rels)}</text>
-      <text x="308" y="31" font-family="{FONT_SANS}" font-size="10.2" fill="{t['muted']}">releases</text>
+      <text x="308" y="16" font-family="{FONT_MONO}" font-size="17" font-weight="700" fill="{t['ember']}">{esc(total_rels)}</text>
+      <text x="308" y="30" font-family="{FONT_SANS}" font-size="10.2" fill="{t['muted']}">releases</text>
     </g>
 
     <!-- Subtle Vertical Month Grid & Labels -->
@@ -1487,29 +1587,35 @@ def render_river(theme: str, stats: dict[str, Any]) -> str:
 
     <!-- Crest Curve + Gliding Current Sheen -->
     <path d="{crest_d}" fill="none" stroke="url(#rvCrest)" stroke-width="2.2" stroke-linecap="round"/>
-    <path d="{crest_d}" fill="none" stroke="#FFFFFF" stroke-opacity="{'0.72' if theme == 'dark' else '0.58'}" stroke-width="2.4" stroke-linecap="round" class="rv-sheen"/>
+    <path d="{crest_d}" pathLength="1000" fill="none" stroke="#FFFFFF" stroke-opacity="{'0.72' if theme == 'dark' else '0.58'}" stroke-width="2.4" stroke-linecap="round" class="rv-sheen"/>
 
     <!-- Drifting River Light Sparks Along Actual Weekly Curve -->
-    <circle r="2.6" fill="{t['gold_soft']}" opacity="0.92">
-      <animateMotion dur="8.4s" repeatCount="indefinite">
-        <mpath href="#rvCrestPath"/>
-      </animateMotion>
-    </circle>
-    <circle r="2.1" fill="{t['cyan']}" opacity="0.86">
-      <animateMotion dur="11.2s" begin="-4.5s" repeatCount="indefinite">
-        <mpath href="#rvCrestPath"/>
-      </animateMotion>
-    </circle>
+    <g class="smil-motion">
+      <circle r="2.6" fill="{t['gold_soft']}" opacity="0.92">
+        <animateMotion dur="8.4s" repeatCount="indefinite">
+          <mpath href="#rvCrestPath"/>
+        </animateMotion>
+      </circle>
+      <circle r="2.1" fill="{t['cyan']}" opacity="0.86">
+        <animateMotion dur="11.2s" begin="-4.5s" repeatCount="indefinite">
+          <mpath href="#rvCrestPath"/>
+        </animateMotion>
+      </circle>
+    </g>
+    <g class="rm-static">
+      <circle cx="{s1_pt[0]:.1f}" cy="{s1_pt[1]:.1f}" r="2.3" fill="{t['cyan']}" opacity="0.88"/>
+      <circle cx="{s2_pt[0]:.1f}" cy="{s2_pt[1]:.1f}" r="2.6" fill="{t['gold_soft']}" opacity="0.92"/>
+    </g>
 
     {peak_callout_svg}
 
     <!-- Bottom Pinned-Repo Language Spectrum Bar -->
     {''.join(bar_segs)}
     {''.join(legend_svg)}
-    <text x="866" y="239.5" text-anchor="end" font-family="{FONT_MONO}" font-size="9.2" fill="{t['faint']}">AUTO-SYNCED DAILY</text>
+    <text x="866" y="245.5" text-anchor="end" font-family="{FONT_MONO}" font-size="9.2" fill="{t['faint']}">AUTO-SYNCED DAILY</text>
   </g>
 
-  <rect x="0.5" y="0.5" width="899" height="257" rx="16" fill="none" stroke="{t['border']}" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="899" height="263" rx="16" fill="none" stroke="{t['border']}" stroke-width="1"/>
 </svg>
 '''
 
@@ -1521,40 +1627,42 @@ def render_stack(theme: str) -> str:
             24,
             "DESKTOP & MOBILE",
             t["ember"],
-            [("Rust", 56), ("Tauri 2", 68), ("Kotlin", 62)],
-            [("Jetpack Compose", 122), ("Cross-Platform", 104)],
+            [("Rust", 62), ("Tauri 2", 78), ("Kotlin", 74)],
+            [("Jetpack Compose", 132), ("Cross-Platform", 104)],
         ),
         (
             317,
             "WEB & PRODUCT",
             t["cyan"],
-            [("TypeScript", 86), ("React", 60), ("Next.js", 66)],
-            [("Astro", 62), ("Tailwind CSS", 96)],
+            [("TypeScript", 94), ("React", 64), ("Next.js", 70)],
+            [("Astro", 68), ("Tailwind CSS", 108)],
         ),
         (
             610,
             "LOCAL AI & AUTOMATION",
             t["gold"],
-            [("Python", 64), ("whisper.cpp", 90), ("ONNX", 58)],
-            [("llama.cpp", 80), ("AI Coding Agents", 118)],
+            [("Python", 68), ("whisper.cpp", 96), ("ONNX", 62)],
+            [("llama.cpp", 88), ("AI Coding Agents", 132)],
         ),
     ]
 
     cols_svg: list[str] = []
     for idx, (px, heading, accent, row1, row2) in enumerate(pillars):
-        r1 = render_chips(row1, start_x=px + 16, y=58, t=t, height=24, font_size=11, gap=7)
-        r2 = render_chips(row2, start_x=px + 16, y=90, t=t, height=24, font_size=11, gap=7)
+        r1 = render_chips(row1, start_x=px + 14, y=54, t=t, height=26, font_size=11.4, gap=6)
+        r2 = render_chips(row2, start_x=px + 14, y=88, t=t, height=26, font_size=11.4, gap=6)
         cols_svg.append(
             f'''
-      <rect x="{px}" y="18" width="266" height="118" rx="12" fill="{t['surface']}" stroke="{t['border_soft']}" stroke-width="1"/>
-      <rect x="{px + 16}" y="18" width="56" height="2.6" rx="1.3" fill="{accent}"/>
-      <circle cx="{px + 22}" cy="40" r="3.2" fill="{accent}" class="st-dot" style="animation-delay:{idx * 0.9:.1f}s"/>
-      <text x="{px + 33}" y="43.5" font-family="{FONT_MONO}" font-size="10.2" font-weight="700" letter-spacing="1.3" fill="{t['muted']}">{esc(heading)}</text>
+      <rect x="{px}" y="16" width="266" height="114" rx="12" fill="{t['surface']}" stroke="{t['border_soft']}" stroke-width="1"/>
+      <rect x="{px + 14}" y="16" width="58" height="2.6" rx="1.3" fill="{accent}"/>
+      <circle cx="{px + 20}" cy="37" r="3.2" fill="{accent}" class="st-dot" style="animation-delay:{idx * 0.9:.1f}s"/>
+      <text x="{px + 31}" y="40.5" font-family="{FONT_MONO}" font-size="10.6" font-weight="700" letter-spacing="1.2" fill="{t['muted']}">{esc(heading)}</text>
       {r1}
       {r2}'''
         )
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 154" width="900" height="154" role="img" aria-label="Core Stack: Desktop and Mobile, Web and Product, Local AI and Automation">
+    st_wave = "M -10 147 C 180 138, 360 154, 540 145 C 710 137, 810 151, 910 144"
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 162" width="900" height="162" role="img" aria-label="Core Stack: Desktop and Mobile, Web and Product, Local AI and Automation">
   <defs>
     <linearGradient id="stBg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="{t['bg0']}"/>
@@ -1566,26 +1674,26 @@ def render_stack(theme: str) -> str:
       <stop offset="100%" stop-color="{t['gold']}"/>
     </linearGradient>
     <clipPath id="stClip">
-      <rect x="0.5" y="0.5" width="899" height="153" rx="16"/>
+      <rect x="0.5" y="0.5" width="899" height="161" rx="16"/>
     </clipPath>
   </defs>
   <style>
-    .st-flow {{ stroke-dasharray: 90 420; animation: stGlide 5.5s linear infinite; }}
+    .st-flow {{ stroke-dasharray: 180 820; animation: stGlide 6.5s linear infinite; }}
     .st-dot {{ animation: stPulse 3.2s ease-in-out infinite; }}
-    @keyframes stGlide {{ from {{ stroke-dashoffset: 510; }} to {{ stroke-dashoffset: 0; }} }}
+    @keyframes stGlide {{ from {{ stroke-dashoffset: 1000; }} to {{ stroke-dashoffset: 0; }} }}
     @keyframes stPulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.45; }} }}
     {REDUCED_MOTION_CSS}
   </style>
 
   <g clip-path="url(#stClip)">
-    <rect width="900" height="154" fill="url(#stBg)"/>
+    <rect width="900" height="162" fill="url(#stBg)"/>
     <line x1="24" y1="1.2" x2="876" y2="1.2" stroke="{t['specular']}" stroke-width="1"/>
-    <!-- Subtle Connector Current Thread Between Pillars -->
-    <line x1="286" y1="77" x2="614" y2="77" stroke="{t['divider_line']}" stroke-width="1.5"/>
-    <line x1="286" y1="77" x2="614" y2="77" stroke="url(#stThread)" stroke-width="2" class="st-flow"/>
+    <!-- Subtle Flowing River Current Connecting the Three Pillars -->
+    <path d="{st_wave}" fill="none" stroke="{t['divider_line']}" stroke-width="1.2"/>
+    <path d="{st_wave}" pathLength="1000" fill="none" stroke="url(#stThread)" stroke-width="2.1" stroke-linecap="round" class="st-flow"/>
     {''.join(cols_svg)}
   </g>
-  <rect x="0.5" y="0.5" width="899" height="153" rx="16" fill="none" stroke="{t['border']}" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="899" height="161" rx="16" fill="none" stroke="{t['border']}" stroke-width="1"/>
 </svg>
 '''
 
@@ -1619,10 +1727,10 @@ def render_footer(theme: str, glyphs: dict[str, Any]) -> str:
   </defs>
 
   <style>
-    .ft-flow {{ stroke-dasharray: 180 760; animation: ftGlide 8.5s linear infinite; }}
-    .ft-cta-gleam {{ stroke-dasharray: 85 520; animation: ftGleam 5.2s linear infinite; }}
-    @keyframes ftGlide {{ from {{ stroke-dashoffset: 940; }} to {{ stroke-dashoffset: 0; }} }}
-    @keyframes ftGleam {{ from {{ stroke-dashoffset: 605; }} to {{ stroke-dashoffset: 0; }} }}
+    .ft-flow {{ stroke-dasharray: 200 800; animation: ftGlide 8.5s linear infinite; }}
+    .ft-cta-gleam {{ stroke-dasharray: 90 510; animation: ftGleam 5.2s linear infinite; }}
+    @keyframes ftGlide {{ from {{ stroke-dashoffset: 1000; }} to {{ stroke-dashoffset: 0; }} }}
+    @keyframes ftGleam {{ from {{ stroke-dashoffset: 600; }} to {{ stroke-dashoffset: 0; }} }}
     {REDUCED_MOTION_CSS}
   </style>
 
@@ -1634,7 +1742,7 @@ def render_footer(theme: str, glyphs: dict[str, Any]) -> str:
     <!-- Quiet River Ripples Along Footer Harbor -->
     <path d="{wave1}" fill="none" stroke="{t['divider_line']}" stroke-width="1.3"/>
     <path d="{wave2}" fill="none" stroke="{t['divider_line']}" stroke-width="1" opacity="0.7"/>
-    <path d="{wave1}" fill="none" stroke="url(#ftWave)" stroke-width="2" stroke-linecap="round" class="ft-flow"/>
+    <path d="{wave1}" pathLength="1000" fill="none" stroke="url(#ftWave)" stroke-width="2" stroke-linecap="round" class="ft-flow"/>
 
     <!-- Left Editorial Offer -->
     <circle cx="42" cy="34" r="3" fill="{t['gold']}"/>
@@ -1644,9 +1752,9 @@ def render_footer(theme: str, glyphs: dict[str, Any]) -> str:
 
     <text x="38" y="103" font-family="{FONT_SANS}" font-size="13.2" fill="{t['muted']}">Plain words, fixed price agreed upfront, handed over working. You keep the code.</text>
 
-    <!-- Right Gold-Framed CTA Pill -->
+    <!-- Right Gold-Framed CTA Pill (pathLength=600 prevents corner loop seam jump) -->
     <rect x="614" y="42" width="250" height="44" rx="22" fill="{t['cta_bg']}" stroke="{t['gold_bd']}" stroke-width="1.2"/>
-    <rect x="614" y="42" width="250" height="44" rx="22" fill="none" stroke="{t['gold']}" stroke-width="1.8" class="ft-cta-gleam"/>
+    <rect x="614" y="42" width="250" height="44" rx="22" pathLength="600" fill="none" stroke="{t['gold']}" stroke-width="1.8" class="ft-cta-gleam"/>
     <text x="739" y="68.5" text-anchor="middle" font-family="{FONT_SANS}" font-size="12.2" font-weight="600" fill="{t['cta_txt']}">Work with me at zaidhossain.com →</text>
 
     <!-- Quiet Outlined Brush Signature -->

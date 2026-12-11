@@ -204,16 +204,26 @@ class TestProfileAssets(unittest.TestCase):
             }
             svg = generate_assets.render_river("dark", stats)
             root = ET.fromstring(svg)
-            # Check peak pill rect stays strictly within [34, 866]
+            # Check peak pill rect stays strictly within [34, 866] AND never overlaps peak dot/beacon
             pills = [
                 el for el in root.iter()
-                if el.tag.endswith("rect") and el.attrib.get("rx") == "10.5"
+                if el.tag.endswith("rect") and el.attrib.get("rx") == "10"
             ]
             self.assertEqual(len(pills), 1)
             px = float(pills[0].attrib["x"])
+            py = float(pills[0].attrib["y"])
             pw = float(pills[0].attrib["width"])
+            ph = float(pills[0].attrib["height"])
             self.assertGreaterEqual(px, 34.0)
             self.assertLessEqual(px + pw, 866.0)
+            # Peak dot & beacon circle must sit strictly below the pill bottom edge
+            peak_dots = [
+                el for el in root.iter()
+                if el.tag.endswith("circle") and el.attrib.get("r") == "3.8"
+            ]
+            self.assertEqual(len(peak_dots), 1)
+            dot_cy = float(peak_dots[0].attrib["cy"])
+            self.assertGreaterEqual(dot_cy - 9.0, py + ph + 4.0)
 
     def test_edge_case_xml_escaping_in_repo_tags(self) -> None:
         weird_stats = json.loads(json.dumps(self.stats))
@@ -228,6 +238,109 @@ class TestProfileAssets(unittest.TestCase):
         b = json.dumps(fetch_stats.normalize_stats(raw), sort_keys=True)
         self.assertEqual(a, b)
         self.assertNotIn("generated_at", a)
+
+    def test_smil_reduced_motion_hides_animate_motion_elements(self) -> None:
+        for p in sorted(self.assets_dir.glob("*.svg")):
+            raw = p.read_text(encoding="utf-8")
+            if "<animateMotion" in raw:
+                self.assertIn(".smil-motion { display: none !important; }", raw, f"{p.name} fails to hide SMIL motion")
+                self.assertIn('class="smil-motion"', raw, f"{p.name} missing smil-motion wrapper")
+                self.assertIn('class="rm-static"', raw, f"{p.name} missing static reduced-motion fallback")
+
+    def test_live_river_peak_pill_clear_of_peak_dot_and_kpis(self) -> None:
+        for theme in ("dark", "light"):
+            svg = generate_assets.render_river(theme, self.stats)
+            root = ET.fromstring(svg)
+            pills = [el for el in root.iter() if el.tag.endswith("rect") and el.attrib.get("rx") == "10"]
+            dots = [el for el in root.iter() if el.tag.endswith("circle") and el.attrib.get("r") == "3.8"]
+            self.assertEqual(len(pills), 1)
+            self.assertEqual(len(dots), 1)
+            py = float(pills[0].attrib["y"])
+            ph = float(pills[0].attrib["height"])
+            dot_cy = float(dots[0].attrib["cy"])
+            self.assertGreaterEqual(py, 54.0, "Peak pill collides with top KPI row")
+            self.assertGreaterEqual(dot_cy - 9.0, py + ph + 4.0, "Peak pill overlaps peak beacon/dot")
+
+    def test_skyshot_toast_clear_of_redacted_bars_and_equals_aligned(self) -> None:
+        svg = generate_assets.render_skyshot("dark", self.stats)
+        root = ET.fromstring(svg)
+        redact_rects = [
+            el for el in root.iter()
+            if el.tag.endswith("rect") and el.attrib.get("fill") == "#020508"
+        ]
+        toast_rects = [
+            el for el in root.iter()
+            if el.tag.endswith("rect") and el.attrib.get("fill") == "#0F232F"
+        ]
+        self.assertEqual(len(redact_rects), 2)
+        self.assertEqual(len(toast_rects), 1)
+        r2_bottom = float(redact_rects[1].attrib["y"]) + float(redact_rects[1].attrib["height"])
+        toast_top = float(toast_rects[0].attrib["y"])
+        self.assertGreaterEqual(toast_top - r2_bottom, 6.0, "Sky Shot toast overlaps GH_TOKEN REDACTED bar")
+        eq_xs = {el.attrib.get("x") for el in root.iter() if el.tag.endswith("text") and (el.text or "").strip() == "="}
+        self.assertEqual(eq_xs, {"518"}, "Sky Shot '=' operators must share a single aligned column")
+
+    def test_silent_voice_caret_tracks_ahead_of_clip_reveal(self) -> None:
+        svg = generate_assets.render_silent_voice("dark", self.stats)
+        self.assertIn('textLength="254"', svg)
+        self.assertIn('width="256"', svg)
+        self.assertIn('translateX(256px)', svg)
+        self.assertNotIn("scaleX(0.02)", svg)
+
+    def test_edge_case_single_week_river_and_percent_rounding(self) -> None:
+        single_week_stats = {
+            "login": "zahidhossin39",
+            "contributions": {
+                "total": 12,
+                "active_days": 3,
+                "peak_day": {"date": "2026-12-01", "count": 6},
+                "weeks": [{"week_start": "2026-11-29", "total": 12, "max_day": 6}],
+            },
+            "summary": {"pinned_apps": 6, "pinned_releases": 2},
+            "repos": {},
+            "languages": [
+                {"name": "Rust", "bytes": 100, "color": "#dea584"},
+                {"name": "TypeScript", "bytes": 100, "color": "#3178c6"},
+                {"name": "Python", "bytes": 100, "color": "#3572A5"},
+            ],
+        }
+        svg = generate_assets.render_river("dark", single_week_stats)
+        root = ET.fromstring(svg)
+        self.assertIsNotNone(root)
+        self.assertEqual(sum(generate_assets.largest_remainder_percents([100, 100, 100])), 100)
+        self.assertEqual(sum(generate_assets.largest_remainder_percents([1857976, 1351735, 620895, 604142])), 100)
+
+    def test_fetch_stats_rejects_null_user_payload(self) -> None:
+        with self.assertRaises(RuntimeError):
+            fetch_stats.validate_graphql_payload({"data": {"user": None}}, "zahidhossin39")
+        with self.assertRaises(RuntimeError):
+            fetch_stats.validate_graphql_payload({"errors": [{"message": "API rate limit"}]}, "zahidhossin39")
+
+    def test_seamless_path_length_and_dynamic_bright_rainbow_meta(self) -> None:
+        ft = generate_assets.render_footer("dark", self.glyphs)
+        self.assertIn('pathLength="600"', ft)
+        self.assertIn('pathLength="1000"', ft)
+        custom = json.loads(json.dumps(self.stats))
+        custom["repos"]["bright-rainbow"] = {"name": "bright-rainbow", "stars": 12, "releases": 2, "latest_release": "v1.1.0"}
+        cards = generate_assets.render_studio_cards("dark", custom)
+        self.assertIn("v1.1.0 · 2 releases · 12 ★", cards["card-bright-rainbow"])
+
+    def test_hero_dynamic_pills_fit_large_numbers(self) -> None:
+        big = json.loads(json.dumps(self.stats))
+        big["contributions"]["total"] = 12345
+        big["summary"]["pinned_releases"] = 128
+        svg = generate_assets.render_hero("dark", big, self.glyphs)
+        root = ET.fromstring(svg)
+        pills = [el for el in root.iter() if el.tag.endswith("rect") and el.attrib.get("rx") == "15"]
+        self.assertEqual(len(pills), 3)
+        # Ensure pills never collide with each other or the right-side signature (x=658)
+        prev_end = -1.0
+        for p in pills:
+            x = float(p.attrib["x"])
+            w = float(p.attrib["width"])
+            self.assertGreater(x, prev_end)
+            prev_end = x + w
+        self.assertLess(42.0 + prev_end, 640.0)
 
 
 if __name__ == "__main__":

@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 48" width="164" height="48" role="img" aria-label="Visit YouTube @Zaid_Hossain">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 142 46" width="142" height="46" role="img" aria-label="Visit YouTube @Zaid_Hossain">
   <defs>
     <linearGradient id="dBg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#FFFFFF"/>
       <stop offset="100%" stop-color="#FAF8F4"/>
     </linearGradient>
   </defs>
-  <rect x="0.5" y="0.5" width="163" height="47" rx="12" fill="url(#dBg)" stroke="#E2DFD7" stroke-width="1"/>
-  <line x1="16" y1="1.2" x2="148" y2="1.2" stroke="rgba(255,255,255,0.9)" stroke-width="1"/>
-  <rect x="9" y="10" width="28" height="28" rx="8" fill="rgba(220,38,74,0.09)" stroke="#DC264A" stroke-opacity="0.32" stroke-width="1"/>
-  <g transform="translate(15, 16)"><rect x="1" y="3" width="14" height="10" rx="3" fill="none" stroke="#DC264A" stroke-width="1.4"/><polygon points="6.6,5.6 11.2,8 6.6,10.4" fill="#DC264A"/></g>
-  <text x="45" y="21.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#151722">YouTube</text>
-  <text x="45" y="35.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.6" fill="#50576A">@Zaid_Hossain</text>
-  <path d="M 146 20 L 152 20 L 152 26 M 152 20 L 145 27" fill="none" stroke="#DC264A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.82"/>
+  <rect x="0.5" y="0.5" width="141" height="45" rx="11" fill="url(#dBg)" stroke="#E2DFD7" stroke-width="1"/>
+  <line x1="14" y1="1.2" x2="128" y2="1.2" stroke="rgba(255,255,255,0.9)" stroke-width="1"/>
+  <rect x="8" y="10" width="26" height="26" rx="7.5" fill="rgba(220,38,74,0.09)" stroke="#DC264A" stroke-opacity="0.32" stroke-width="1"/>
+  <g transform="translate(13, 15)"><rect x="1" y="3" width="14" height="10" rx="3" fill="none" stroke="#DC264A" stroke-width="1.4"/><polygon points="6.6,5.6 11.2,8 6.6,10.4" fill="#DC264A"/></g>
+  <text x="40" y="21" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#151722">YouTube</text>
+  <text x="40" y="34.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" fill="#50576A">@Zaid_Hossain</text>
+  <path d="M 127 19 L 133 19 L 133 25 M 133 19 L 126 26" fill="none" stroke="#DC264A" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" opacity="0.82"/>
 </svg>

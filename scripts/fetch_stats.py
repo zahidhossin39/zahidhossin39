@@ -13,6 +13,7 @@ import argparse
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -60,30 +61,47 @@ query($login: String!) {
 """
 
 
-def fetch_raw_graphql(login: str, token: str) -> dict[str, Any]:
-    payload = json.dumps({"query": GRAPHQL_QUERY, "variables": {"login": login}}).encode("utf-8")
-    req = urllib.request.Request(
-        GRAPHQL_ENDPOINT,
-        data=payload,
-        headers={
-            "Authorization": f"Bearer {token}",
-            "Content-Type": "application/json",
-            "User-Agent": "zahidhossin39-profile-updater",
-        },
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=25) as resp:
-            body = json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        detail = exc.read().decode("utf-8", errors="replace")[:400]
-        raise RuntimeError(f"GitHub GraphQL HTTP {exc.code}: {detail}") from exc
-    except urllib.error.URLError as exc:
-        raise RuntimeError(f"GitHub GraphQL network error: {exc}") from exc
-
+def validate_graphql_payload(body: dict[str, Any], login: str) -> dict[str, Any]:
+    """Fail fast on GraphQL errors or missing user data so CI never zeroes out stats."""
+    if not isinstance(body, dict):
+        raise RuntimeError("GitHub GraphQL returned a non-object response.")
     if body.get("errors"):
         raise RuntimeError(f"GitHub GraphQL errors: {body['errors']}")
+    user = (body.get("data") or {}).get("user")
+    if not isinstance(user, dict) or not user:
+        raise RuntimeError(f"GitHub GraphQL returned empty or null user for login '{login}'.")
     return body
+
+
+def fetch_raw_graphql(login: str, token: str, max_attempts: int = 3) -> dict[str, Any]:
+    payload = json.dumps({"query": GRAPHQL_QUERY, "variables": {"login": login}}).encode("utf-8")
+    last_error: Exception | None = None
+    for attempt in range(1, max_attempts + 1):
+        req = urllib.request.Request(
+            GRAPHQL_ENDPOINT,
+            data=payload,
+            headers={
+                "Authorization": f"Bearer {token}",
+                "Content-Type": "application/json",
+                "User-Agent": "zahidhossin39-profile-updater",
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=25) as resp:
+                body = json.loads(resp.read().decode("utf-8"))
+            return validate_graphql_payload(body, login)
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode("utf-8", errors="replace")[:400]
+            last_error = RuntimeError(f"GitHub GraphQL HTTP {exc.code}: {detail}")
+            if exc.code < 500 or attempt == max_attempts:
+                raise last_error from exc
+        except urllib.error.URLError as exc:
+            last_error = RuntimeError(f"GitHub GraphQL network error: {exc}")
+            if attempt == max_attempts:
+                raise last_error from exc
+        time.sleep(attempt * 2)
+    raise last_error or RuntimeError("GitHub GraphQL request failed.")
 
 
 def normalize_stats(raw: dict[str, Any], login: str = DEFAULT_LOGIN) -> dict[str, Any]:
@@ -113,7 +131,11 @@ def normalize_stats(raw: dict[str, Any], login: str = DEFAULT_LOGIN) -> dict[str
 
     total_contribs = max(0, int(cal.get("totalContributions") or sum(d["count"] for d in all_days)))
     active_days = sum(1 for d in all_days if d["count"] > 0)
-    peak_day = max(all_days, key=lambda d: d["count"]) if all_days else {"date": "", "count": 0}
+    peak_day = (
+        max(all_days, key=lambda d: (d["count"], d["date"]))
+        if all_days
+        else {"date": "", "count": 0}
+    )
 
     pinned_nodes = ((user.get("pinnedItems") or {}).get("nodes")) or []
     repos_by_name: dict[str, dict[str, Any]] = {}
@@ -185,7 +207,11 @@ def main() -> None:
 
     if args.from_raw:
         raw_bytes = args.from_raw.read_bytes()
-        raw_text = raw_bytes.decode("utf-16") if raw_bytes[:2] in (b"\xff\xfe", b"\xfe\xff") else raw_bytes.decode("utf-8")
+        raw_text = (
+            raw_bytes.decode("utf-16")
+            if raw_bytes[:2] in (b"\xff\xfe", b"\xfe\xff")
+            else raw_bytes.decode("utf-8-sig")
+        )
         raw = json.loads(raw_text)
     else:
         token = os.environ.get("PROFILE_STATS_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""

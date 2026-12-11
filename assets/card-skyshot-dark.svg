@@ -31,51 +31,51 @@
   </defs>
 
   <style>
-    .sk-beam { animation: skSweep 6.4s ease-in-out -2.4s infinite; }
-    .sk-flash1 { animation: skFlashOne 6.4s ease-in-out -2.4s infinite; }
-    .sk-redact1 { animation: skBarOne 6.4s ease-in-out -2.4s infinite; }
-    .sk-flash2 { animation: skFlashTwo 6.4s ease-in-out -2.4s infinite; }
-    .sk-redact2 { animation: skBarTwo 6.4s ease-in-out -2.4s infinite; }
-    .sk-toast { animation: skToastShow 6.4s ease-in-out -2.4s infinite; }
+    .sk-beam { animation: skSweep 6.4s linear -2.4s infinite; }
+    .sk-flash1 { animation: skFlashOne 6.4s linear -2.4s infinite; }
+    .sk-redact1 { animation: skBarOne 6.4s linear -2.4s infinite; }
+    .sk-flash2 { animation: skFlashTwo 6.4s linear -2.4s infinite; }
+    .sk-redact2 { animation: skBarTwo 6.4s linear -2.4s infinite; }
+    .sk-toast { animation: skToastShow 6.4s ease-out -2.4s infinite; }
     .sk-frame { animation: skBracketPulse 6.4s ease-in-out -2.4s infinite; }
     @keyframes skSweep {
-      0%, 8% { transform: translateY(-28px); opacity: 0; }
-      14% { opacity: 1; }
-      58% { transform: translateY(122px); opacity: 1; }
-      66%, 100% { transform: translateY(130px); opacity: 0; }
+      0%, 8% { transform: translateY(-4px); opacity: 0; }
+      10% { transform: translateY(0px); opacity: 1; }
+      58% { transform: translateY(120px); opacity: 1; }
+      64%, 100% { transform: translateY(126px); opacity: 0; }
     }
     @keyframes skFlashOne {
-      0%, 22% { opacity: 0; }
-      26%, 32% { opacity: 0.92; }
-      36%, 100% { opacity: 0; }
+      0%, 23% { opacity: 0; }
+      25.5%, 31% { opacity: 1; }
+      33.5%, 100% { opacity: 0; }
     }
     @keyframes skBarOne {
       0%, 31% { opacity: 0; }
-      35%, 88% { opacity: 1; }
+      33.5%, 89% { opacity: 1; }
       95%, 100% { opacity: 0; }
     }
     @keyframes skFlashTwo {
-      0%, 40% { opacity: 0; }
-      44%, 50% { opacity: 0.92; }
-      54%, 100% { opacity: 0; }
+      0%, 41% { opacity: 0; }
+      43%, 48.5% { opacity: 1; }
+      51%, 100% { opacity: 0; }
     }
     @keyframes skBarTwo {
-      0%, 49% { opacity: 0; }
-      53%, 88% { opacity: 1; }
+      0%, 48.5% { opacity: 0; }
+      51%, 89% { opacity: 1; }
       95%, 100% { opacity: 0; }
     }
     @keyframes skToastShow {
-      0%, 54% { opacity: 0; transform: translateY(4px); }
-      62%, 86% { opacity: 1; transform: translateY(0); }
+      0%, 52% { opacity: 0; transform: translateY(4px); }
+      58%, 87% { opacity: 1; transform: translateY(0); }
       94%, 100% { opacity: 0; transform: translateY(4px); }
     }
     @keyframes skBracketPulse {
       0%, 100% { opacity: 0.72; }
-      25%, 55% { opacity: 1; }
+      24%, 54% { opacity: 1; }
     }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+    .rm-static { display: none; } @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .smil-motion { display: none !important; } .rm-static { display: inline !important; } }
     @media (prefers-reduced-motion: reduce) {
-      .sk-beam { transform: translateY(62px); opacity: 0.85; }
+      .sk-beam { transform: translateY(60px); opacity: 0.85; }
       .sk-redact1, .sk-redact2, .sk-toast { opacity: 1; transform: none; }
       .sk-flash1, .sk-flash2 { opacity: 0; }
     }
@@ -113,7 +113,7 @@
   <text x="284.0" y="139.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.8" font-weight="500" fill="#CBD2E2">Offline OCR</text>
 
     <line x1="28" y1="166" x2="398" y2="166" stroke="#252B3D" stroke-width="1"/>
-    <text x="28" y="188" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.8" fill="#9AA1B4">v1.5.0 · 18 releases · 1 ★ · Win · Mac · Linux</text>
+    <text x="28" y="188" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.2" fill="#9AA1B4">v1.5.0 · 18 releases · 1 ★ · Win · Mac · Linux</text>
     <text x="398" y="188" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#67E8F9">Explore ↗</text>
 
     <!-- RIGHT ANIMATED LIVE STAGE -->
@@ -146,45 +146,49 @@
       </g>
       <text x="786" y="70" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.5" fill="#5D8496">840 × 520</text>
 
-      <!-- Config Rows Inside Capture -->
-      <text x="460" y="81" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.8" fill="#6F93A4">MODE     =</text>
-      <text x="536" y="81" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.8" fill="#82D3E3">"local-offline"</text>
+      <!-- Config Rows Inside Capture (Aligned Key / Operator / Value Columns) -->
+      <text x="458" y="76" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#6F93A4">MODE</text>
+      <text x="518" y="76" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#6F93A4">=</text>
+      <text x="532" y="76" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#82D3E3">"local-offline"</text>
 
-      <text x="460" y="106" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.8" fill="#6F93A4">API_KEY  =</text>
-      <text x="536" y="106" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.8" fill="#FFD49A">sk_live_94xK8m2Q7p</text>
-      <!-- Coral Alert Flash + Solid Black Redact Bar (Secret 1) -->
-      <rect x="532" y="93" width="154" height="18" rx="4" fill="#FF5D5D" class="sk-flash1"/>
+      <text x="458" y="98" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#6F93A4">API_KEY</text>
+      <text x="518" y="98" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#6F93A4">=</text>
+      <text x="532" y="98" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#FFD49A">sk_live_94xK8m2Q7p</text>
+      <!-- Coral Alert Detection Frame + Solid Black Redact Bar (Secret 1) -->
+      <rect x="528" y="86" width="154" height="17" rx="4" fill="rgba(255,93,93,0.28)" stroke="#FF5D5D" stroke-width="1.5" class="sk-flash1"/>
       <g class="sk-redact1">
-        <rect x="532" y="93" width="154" height="18" rx="4" fill="#020508" stroke="#82D3E3" stroke-opacity="0.55" stroke-width="1"/>
-        <text x="609" y="105.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.5" font-weight="700" letter-spacing="1.2" fill="#82D3E3">REDACTED</text>
+        <rect x="528" y="86" width="154" height="17" rx="4" fill="#020508" stroke="#82D3E3" stroke-opacity="0.58" stroke-width="1"/>
+        <text x="605" y="97.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.4" font-weight="700" letter-spacing="1.2" fill="#82D3E3">REDACTED</text>
       </g>
 
-      <text x="460" y="131" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.8" fill="#6F93A4">OCR_LANG =</text>
-      <text x="536" y="131" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.8" fill="#82D3E3">"en-us · instant"</text>
+      <text x="458" y="120" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#6F93A4">OCR_LANG</text>
+      <text x="518" y="120" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#6F93A4">=</text>
+      <text x="532" y="120" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#82D3E3">"en-us · instant"</text>
 
-      <text x="460" y="156" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.8" fill="#6F93A4">GH_TOKEN =</text>
-      <text x="536" y="156" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.8" fill="#FFD49A">ghp_82vP9qR4nT6w</text>
-      <!-- Coral Alert Flash + Solid Black Redact Bar (Secret 2) -->
-      <rect x="532" y="143" width="154" height="18" rx="4" fill="#FF5D5D" class="sk-flash2"/>
+      <text x="458" y="142" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#6F93A4">GH_TOKEN</text>
+      <text x="518" y="142" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#6F93A4">=</text>
+      <text x="532" y="142" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#FFD49A">ghp_82vP9qR4nT6w</text>
+      <!-- Coral Alert Detection Frame + Solid Black Redact Bar (Secret 2) -->
+      <rect x="528" y="130" width="154" height="17" rx="4" fill="rgba(255,93,93,0.28)" stroke="#FF5D5D" stroke-width="1.5" class="sk-flash2"/>
       <g class="sk-redact2">
-        <rect x="532" y="143" width="154" height="18" rx="4" fill="#020508" stroke="#82D3E3" stroke-opacity="0.55" stroke-width="1"/>
-        <text x="609" y="155.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.5" font-weight="700" letter-spacing="1.2" fill="#82D3E3">REDACTED</text>
+        <rect x="528" y="130" width="154" height="17" rx="4" fill="#020508" stroke="#82D3E3" stroke-opacity="0.58" stroke-width="1"/>
+        <text x="605" y="141.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.4" font-weight="700" letter-spacing="1.2" fill="#82D3E3">REDACTED</text>
       </g>
 
       <!-- Sweeping Cyan Laser Scan Curtain (clipped cleanly inside code window) -->
       <g clip-path="url(#skScanArea)">
         <g class="sk-beam">
-          <rect x="444" y="34" width="354" height="26" fill="url(#skBeamTrail)"/>
-          <line x1="444" y1="60" x2="798" y2="60" stroke="#82D3E3" stroke-width="2"/>
-          <line x1="690" y1="60" x2="792" y2="60" stroke="#FFB53C" stroke-width="2" opacity="0.85"/>
+          <rect x="444" y="30" width="354" height="26" fill="url(#skBeamTrail)"/>
+          <line x1="444" y1="56" x2="798" y2="56" stroke="#82D3E3" stroke-width="2"/>
+          <line x1="690" y1="56" x2="792" y2="56" stroke="#FFB53C" stroke-width="2" opacity="0.85"/>
         </g>
       </g>
 
-      <!-- Completion Toast Pill -->
+      <!-- Completion Toast Pill (Clean 9px gap below Secret 2 Redact Bar) -->
       <g class="sk-toast">
-        <rect x="646" y="160" width="142" height="16" rx="8" fill="#0F232F" stroke="#FFB53C" stroke-opacity="0.65" stroke-width="1"/>
-        <circle cx="656" cy="168" r="2.6" fill="#FFB53C"/>
-        <text x="664" y="171.2" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.2" font-weight="700" fill="#FFD49A">2 SECRETS MASKED</text>
+        <rect x="644" y="156" width="144" height="17" rx="8.5" fill="#0F232F" stroke="#FFB53C" stroke-opacity="0.68" stroke-width="1"/>
+        <circle cx="654" cy="164.5" r="2.6" fill="#FFB53C"/>
+        <text x="662" y="167.7" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.2" font-weight="700" fill="#FFD49A">2 SECRETS MASKED</text>
       </g>
     </g>
   </g>

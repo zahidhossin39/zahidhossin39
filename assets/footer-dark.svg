@@ -19,11 +19,11 @@
   </defs>
 
   <style>
-    .ft-flow { stroke-dasharray: 180 760; animation: ftGlide 8.5s linear infinite; }
-    .ft-cta-gleam { stroke-dasharray: 85 520; animation: ftGleam 5.2s linear infinite; }
-    @keyframes ftGlide { from { stroke-dashoffset: 940; } to { stroke-dashoffset: 0; } }
-    @keyframes ftGleam { from { stroke-dashoffset: 605; } to { stroke-dashoffset: 0; } }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+    .ft-flow { stroke-dasharray: 200 800; animation: ftGlide 8.5s linear infinite; }
+    .ft-cta-gleam { stroke-dasharray: 90 510; animation: ftGleam 5.2s linear infinite; }
+    @keyframes ftGlide { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
+    @keyframes ftGleam { from { stroke-dashoffset: 600; } to { stroke-dashoffset: 0; } }
+    .rm-static { display: none; } @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .smil-motion { display: none !important; } .rm-static { display: inline !important; } }
   </style>
 
   <g clip-path="url(#ftClip)">
@@ -34,7 +34,7 @@
     <!-- Quiet River Ripples Along Footer Harbor -->
     <path d="M -10 144 C 180 128, 340 156, 520 140 C 680 126, 790 150, 910 136" fill="none" stroke="#252B3D" stroke-width="1.3"/>
     <path d="M -10 152 C 190 138, 355 162, 530 148 C 690 136, 800 156, 910 146" fill="none" stroke="#252B3D" stroke-width="1" opacity="0.7"/>
-    <path d="M -10 144 C 180 128, 340 156, 520 140 C 680 126, 790 150, 910 136" fill="none" stroke="url(#ftWave)" stroke-width="2" stroke-linecap="round" class="ft-flow"/>
+    <path d="M -10 144 C 180 128, 340 156, 520 140 C 680 126, 790 150, 910 136" pathLength="1000" fill="none" stroke="url(#ftWave)" stroke-width="2" stroke-linecap="round" class="ft-flow"/>
 
     <!-- Left Editorial Offer -->
     <circle cx="42" cy="34" r="3" fill="#F0C451"/>
@@ -44,9 +44,9 @@
 
     <text x="38" y="103" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.2" fill="#9AA1B4">Plain words, fixed price agreed upfront, handed over working. You keep the code.</text>
 
-    <!-- Right Gold-Framed CTA Pill -->
+    <!-- Right Gold-Framed CTA Pill (pathLength=600 prevents corner loop seam jump) -->
     <rect x="614" y="42" width="250" height="44" rx="22" fill="rgba(240,196,81,0.10)" stroke="rgba(240,196,81,0.38)" stroke-width="1.2"/>
-    <rect x="614" y="42" width="250" height="44" rx="22" fill="none" stroke="#F0C451" stroke-width="1.8" class="ft-cta-gleam"/>
+    <rect x="614" y="42" width="250" height="44" rx="22" pathLength="600" fill="none" stroke="#F0C451" stroke-width="1.8" class="ft-cta-gleam"/>
     <text x="739" y="68.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="600" fill="#F7DB82">Work with me at zaidhossain.com →</text>
 
     <!-- Quiet Outlined Brush Signature -->
