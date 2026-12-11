@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 154" width="900" height="154" role="img" aria-label="Core Stack: Desktop and Mobile, Web and Product, Local AI and Automation">
+  <defs>
+    <linearGradient id="stBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B0D14"/>
+      <stop offset="100%" stop-color="#111522"/>
+    </linearGradient>
+    <linearGradient id="stThread" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F97316"/>
+      <stop offset="50%" stop-color="#67E8F9"/>
+      <stop offset="100%" stop-color="#F0C451"/>
+    </linearGradient>
+    <clipPath id="stClip">
+      <rect x="0.5" y="0.5" width="899" height="153" rx="16"/>
+    </clipPath>
+  </defs>
+  <style>
+    .st-flow { stroke-dasharray: 90 420; animation: stGlide 5.5s linear infinite; }
+    .st-dot { animation: stPulse 3.2s ease-in-out infinite; }
+    @keyframes stGlide { from { stroke-dashoffset: 510; } to { stroke-dashoffset: 0; } }
+    @keyframes stPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+
+  <g clip-path="url(#stClip)">
+    <rect width="900" height="154" fill="url(#stBg)"/>
+    <line x1="24" y1="1.2" x2="876" y2="1.2" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+    <!-- Subtle Connector Current Thread Between Pillars -->
+    <line x1="286" y1="77" x2="614" y2="77" stroke="#252B3D" stroke-width="1.5"/>
+    <line x1="286" y1="77" x2="614" y2="77" stroke="url(#stThread)" stroke-width="2" class="st-flow"/>
+    
+      <rect x="24" y="18" width="266" height="118" rx="12" fill="#131724" stroke="#232839" stroke-width="1"/>
+      <rect x="40" y="18" width="56" height="2.6" rx="1.3" fill="#F97316"/>
+      <circle cx="46" cy="40" r="3.2" fill="#F97316" class="st-dot" style="animation-delay:0.0s"/>
+      <text x="57" y="43.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.2" font-weight="700" letter-spacing="1.3" fill="#9AA1B4">DESKTOP &amp; MOBILE</text>
+      <rect x="40.0" y="58.0" width="56" height="24.0" rx="6.5" fill="#151927" stroke="#2A3044" stroke-width="1"/>
+  <text x="68.0" y="74.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#CBD2E2">Rust</text>
+  <rect x="103.0" y="58.0" width="68" height="24.0" rx="6.5" fill="#151927" stroke="#2A3044" stroke-width="1"/>
+  <text x="137.0" y="74.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#CBD2E2">Tauri 2</text>
+  <rect x="178.0" y="58.0" width="62" height="24.0" rx="6.5" fill="#151927" stroke="#2A3044" stroke-width="1"/>
+  <text x="209.0" y="74.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#CBD2E2">Kotlin</text>
+      <rect x="40.0" y="90.0" width="122" height="24.0" rx="6.5" fill="#151927" stroke="#2A3044" stroke-width="1"/>
+  <text x="101.0" y="106.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#CBD2E2">Jetpack Compose</text>
+  <rect x="169.0" y="90.0" width="104" height="24.0" rx="6.5" fill="#151927" stroke="#2A3044" stroke-width="1"/>
+  <text x="221.0" y="106.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#CBD2E2">Cross-Platform</text>
+      <rect x="317" y="18" width="266" height="118" rx="12" fill="#131724" stroke="#232839" stroke-width="1"/>
+      <rect x="333" y="18" width="56" height="2.6" rx="1.3" fill="#67E8F9"/>
+      <circle cx="339" cy="40" r="3.2" fill="#67E8F9" class="st-dot" style="animation-delay:0.9s"/>
+      <text x="350" y="43.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.2" font-weight="700" letter-spacing="1.3" fill="#9AA1B4">WEB &amp; PRODUCT</text>
+      <rect x="333.0" y="58.0" width="86" height="24.0" rx="6.5" fill="#151927" stroke="#2A3044" stroke-width="1"/>
+  <text x="376.0" y="74.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#CBD2E2">TypeScript</text>
+  <rect x="426.0" y="58.0" width="60" height="24.0" rx="6.5" fill="#151927" stroke="#2A3044" stroke-width="1"/>
+  <text x="456.0" y="74.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#CBD2E2">React</text>
+  <rect x="493.0" y="58.0" width="66" height="24.0" rx="6.5" fill="#151927" stroke="#2A3044" stroke-width="1"/>
+  <text x="526.0" y="74.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#CBD2E2">Next.js</text>
+      <rect x="333.0" y="90.0" width="62" height="24.0" rx="6.5" fill="#151927" stroke="#2A3044" stroke-width="1"/>
+  <text x="364.0" y="106.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#CBD2E2">Astro</text>
+  <rect x="402.0" y="90.0" width="96" height="24.0" rx="6.5" fill="#151927" stroke="#2A3044" stroke-width="1"/>
+  <text x="450.0" y="106.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#CBD2E2">Tailwind CSS</text>
+      <rect x="610" y="18" width="266" height="118" rx="12" fill="#131724" stroke="#232839" stroke-width="1"/>
+      <rect x="626" y="18" width="56" height="2.6" rx="1.3" fill="#F0C451"/>
+      <circle cx="632" cy="40" r="3.2" fill="#F0C451" class="st-dot" style="animation-delay:1.8s"/>
+      <text x="643" y="43.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.2" font-weight="700" letter-spacing="1.3" fill="#9AA1B4">LOCAL AI &amp; AUTOMATION</text>
+      <rect x="626.0" y="58.0" width="64" height="24.0" rx="6.5" fill="#151927" stroke="#2A3044" stroke-width="1"/>
+  <text x="658.0" y="74.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#CBD2E2">Python</text>
+  <rect x="697.0" y="58.0" width="90" height="24.0" rx="6.5" fill="#151927" stroke="#2A3044" stroke-width="1"/>
+  <text x="742.0" y="74.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#CBD2E2">whisper.cpp</text>
+  <rect x="794.0" y="58.0" width="58" height="24.0" rx="6.5" fill="#151927" stroke="#2A3044" stroke-width="1"/>
+  <text x="823.0" y="74.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#CBD2E2">ONNX</text>
+      <rect x="626.0" y="90.0" width="80" height="24.0" rx="6.5" fill="#151927" stroke="#2A3044" stroke-width="1"/>
+  <text x="666.0" y="106.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#CBD2E2">llama.cpp</text>
+  <rect x="713.0" y="90.0" width="118" height="24.0" rx="6.5" fill="#151927" stroke="#2A3044" stroke-width="1"/>
+  <text x="772.0" y="106.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#CBD2E2">AI Coding Agents</text>
+  </g>
+  <rect x="0.5" y="0.5" width="899" height="153" rx="16" fill="none" stroke="#26262B" stroke-width="1"/>
+</svg>

@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 215" width="840" height="215" role="img" aria-label="Silent Voice — Local-first offline voice dictation and TTS desktop app">
+  <defs>
+    <linearGradient id="svCard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF8F4"/>
+      <stop offset="100%" stop-color="#F3F0E8"/>
+    </linearGradient>
+    <radialGradient id="svGlow" cx="18%" cy="14%" r="55%">
+      <stop offset="0%" stop-color="#F97316" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#F97316" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="svStageAura" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#F97316" stop-opacity="0.28"/>
+      <stop offset="65%" stop-color="#C2410C" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0D0F14" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="svEmber" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#C2410C"/>
+      <stop offset="55%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#FDBA74"/>
+    </linearGradient>
+    <clipPath id="svClip">
+      <rect x="0.5" y="0.5" width="839" height="214" rx="16"/>
+    </clipPath>
+    <clipPath id="svTextReveal">
+      <rect x="454" y="148" width="268" height="26" class="sv-reveal"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .sv-bar { animation: svPulse 1.8s ease-in-out infinite; }
+    .sv-rec { animation: svRecBlink 1.8s ease-in-out infinite; }
+    .sv-ring { transform-origin: 620px 92px; animation: svRingOut 3.2s ease-out infinite; }
+    .sv-reveal { transform-origin: 454px 160px; animation: svType 6.2s ease-in-out infinite; }
+    .sv-caret { animation: svCaretMove 6.2s ease-in-out infinite, svCaretBlink 0.9s steps(2, end) infinite; }
+    @keyframes svPulse {
+      0%, 100% { transform: scaleY(0.42); opacity: 0.78; }
+      50% { transform: scaleY(1.06); opacity: 1; }
+    }
+    @keyframes svRecBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.32; } }
+    @keyframes svRingOut {
+      0% { transform: scale(0.75); opacity: 0.42; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+    @keyframes svType {
+      0%, 34% { transform: scaleX(1); }
+      40%, 45% { transform: scaleX(0.02); }
+      88%, 100% { transform: scaleX(1); }
+    }
+    @keyframes svCaretMove {
+      0%, 34% { transform: translateX(262px); }
+      40%, 45% { transform: translateX(0px); }
+      88%, 100% { transform: translateX(262px); }
+    }
+    @keyframes svCaretBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.15; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+    @media (prefers-reduced-motion: reduce) {
+      .sv-reveal { transform: scaleX(1); }
+      .sv-caret { transform: translateX(262px); opacity: 1; }
+    }
+  </style>
+
+  <g clip-path="url(#svClip)">
+    <rect width="840" height="215" fill="url(#svCard)"/>
+    <rect width="840" height="215" fill="url(#svGlow)"/>
+    <line x1="24" y1="1.2" x2="816" y2="1.2" stroke="rgba(255,255,255,0.9)" stroke-width="1"/>
+
+    <!-- LEFT EDITORIAL SIDE -->
+    <!-- Authentic 5-bar Silent Voice Icon (from Silent-Voice/app-icon.svg) -->
+    <g transform="translate(28, 24)">
+      <rect width="38" height="38" rx="9" fill="#0D0F14" stroke="#2B2E38" stroke-width="1"/>
+      <rect x="8.6"  y="16.0" width="3.0" height="6.0"  rx="1.5" fill="#F97316"/>
+      <rect x="13.4" y="13.1" width="3.0" height="11.9" rx="1.5" fill="#F97316"/>
+      <rect x="18.1" y="9.4"  width="3.0" height="19.3" rx="1.5" fill="#FFFFFF"/>
+      <rect x="22.9" y="13.1" width="3.0" height="11.9" rx="1.5" fill="#F97316"/>
+      <rect x="27.6" y="16.0" width="3.0" height="6.0"  rx="1.5" fill="#F97316"/>
+    </g>
+
+    <text x="78" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20.5" font-weight="700" fill="#151722">Silent Voice</text>
+    <rect x="198" y="25.5" width="66" height="19" rx="9.5" fill="rgba(217,78,8,0.09)" stroke="rgba(217,78,8,0.32)" stroke-width="1"/>
+    <text x="231" y="38.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.9" fill="#D94E08">FLAGSHIP</text>
+    <text x="78" y="59" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#D94E08">Offline Voice Dictation &amp; Text-to-Speech</text>
+
+    <text x="28" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#2A2E3E">Press a shortcut, speak naturally, paste anywhere.</text>
+    <text x="28" y="107" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.8" fill="#50576A">Runs completely offline with local Whisper and Piper voices.</text>
+
+    <rect x="28.0" y="124.0" width="58" height="23.0" rx="6.5" fill="#EFECE3" stroke="rgba(217,78,8,0.32)" stroke-width="1"/>
+  <text x="57.0" y="139.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.8" font-weight="500" fill="#303647">Tauri 2</text>
+  <rect x="93.0" y="124.0" width="46" height="23.0" rx="6.5" fill="#EFECE3" stroke="#DCD7CA" stroke-width="1"/>
+  <text x="116.0" y="139.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.8" font-weight="500" fill="#303647">Rust</text>
+  <rect x="146.0" y="124.0" width="84" height="23.0" rx="6.5" fill="#EFECE3" stroke="#DCD7CA" stroke-width="1"/>
+  <text x="188.0" y="139.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.8" font-weight="500" fill="#303647">whisper.cpp</text>
+  <rect x="237.0" y="124.0" width="72" height="23.0" rx="6.5" fill="#EFECE3" stroke="#DCD7CA" stroke-width="1"/>
+  <text x="273.0" y="139.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.8" font-weight="500" fill="#303647">Piper TTS</text>
+
+    <line x1="28" y1="166" x2="398" y2="166" stroke="#D8D3C6" stroke-width="1"/>
+    <text x="28" y="188" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.8" fill="#50576A">v0.4.0 · 18 releases · 4 ★ · Win · Mac · Linux</text>
+    <text x="398" y="188" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#D94E08">Explore ↗</text>
+
+    <!-- RIGHT ANIMATED LIVE STAGE -->
+    <g>
+      <rect x="420" y="16" width="402" height="183" rx="12" fill="#0D0F14" stroke="#D8D3C6" stroke-width="1"/>
+      <rect x="421" y="17" width="400" height="181" rx="11" fill="url(#svStageAura)"/>
+
+      <!-- Stage Header Bar -->
+      <circle cx="437" cy="32" r="3" fill="#3A3F52"/>
+      <circle cx="448" cy="32" r="3" fill="#3A3F52"/>
+      <circle cx="459" cy="32" r="3" fill="#3A3F52"/>
+      <text x="474" y="35.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="1.1" fill="#8C93A8">SILENT VOICE · LOCAL</text>
+
+      <rect x="708" y="22.5" width="98" height="19" rx="9.5" fill="rgba(249,115,22,0.14)" stroke="rgba(249,115,22,0.42)" stroke-width="1"/>
+      <circle cx="720" cy="32" r="3.2" fill="#F97316" class="sv-rec"/>
+      <text x="729" y="35.2" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FDBA74">OFFLINE REC</text>
+
+      <line x1="421" y1="48" x2="821" y2="48" stroke="#1E2332" stroke-width="1"/>
+
+      <!-- Sound Aura Ring & Live 19-Bar Ember Waveform -->
+      <circle cx="620" cy="92" r="24" fill="none" stroke="#F97316" stroke-width="1.2" class="sv-ring"/>
+      <line x1="458" y1="92" x2="782" y2="92" stroke="rgba(249,115,22,0.16)" stroke-width="1" stroke-dasharray="3 5"/>
+      <rect x="490.8" y="87.0" width="6.4" height="10.0" rx="3.2" fill="url(#svEmber)" class="sv-bar" style="transform-origin:494.0px 92px;animation-duration:1.45s;animation-delay:-0.00s"/><rect x="504.8" y="85.0" width="6.4" height="14.0" rx="3.2" fill="url(#svEmber)" class="sv-bar" style="transform-origin:508.0px 92px;animation-duration:1.69s;animation-delay:-0.18s"/><rect x="518.8" y="81.0" width="6.4" height="22.0" rx="3.2" fill="url(#svEmber)" class="sv-bar" style="transform-origin:522.0px 92px;animation-duration:1.93s;animation-delay:-0.36s"/><rect x="532.8" y="83.0" width="6.4" height="18.0" rx="3.2" fill="url(#svEmber)" class="sv-bar" style="transform-origin:536.0px 92px;animation-duration:2.17s;animation-delay:-0.54s"/><rect x="546.8" y="77.0" width="6.4" height="30.0" rx="3.2" fill="url(#svEmber)" class="sv-bar" style="transform-origin:550.0px 92px;animation-duration:2.41s;animation-delay:-0.72s"/><rect x="560.8" y="80.0" width="6.4" height="24.0" rx="3.2" fill="url(#svEmber)" class="sv-bar" style="transform-origin:564.0px 92px;animation-duration:1.45s;animation-delay:-0.90s"/><rect x="574.8" y="72.0" width="6.4" height="40.0" rx="3.2" fill="url(#svEmber)" class="sv-bar" style="transform-origin:578.0px 92px;animation-duration:1.69s;animation-delay:-1.08s"/><rect x="588.8" y="75.0" width="6.4" height="34.0" rx="3.2" fill="url(#svEmber)" class="sv-bar" style="transform-origin:592.0px 92px;animation-duration:1.93s;animation-delay:-1.26s"/><rect x="602.8" y="68.0" width="6.4" height="48.0" rx="3.2" fill="url(#svEmber)" class="sv-bar" style="transform-origin:606.0px 92px;animation-duration:2.17s;animation-delay:-1.44s"/><rect x="616.8" y="63.0" width="6.4" height="58.0" rx="3.2" fill="#FFFFFF" class="sv-bar" style="transform-origin:620.0px 92px;animation-duration:2.41s;animation-delay:-1.62s"/><rect x="630.8" y="68.0" width="6.4" height="48.0" rx="3.2" fill="url(#svEmber)" class="sv-bar" style="transform-origin:634.0px 92px;animation-duration:1.45s;animation-delay:-1.80s"/><rect x="644.8" y="75.0" width="6.4" height="34.0" rx="3.2" fill="url(#svEmber)" class="sv-bar" style="transform-origin:648.0px 92px;animation-duration:1.69s;animation-delay:-1.98s"/><rect x="658.8" y="72.0" width="6.4" height="40.0" rx="3.2" fill="url(#svEmber)" class="sv-bar" style="transform-origin:662.0px 92px;animation-duration:1.93s;animation-delay:-2.16s"/><rect x="672.8" y="80.0" width="6.4" height="24.0" rx="3.2" fill="url(#svEmber)" class="sv-bar" style="transform-origin:676.0px 92px;animation-duration:2.17s;animation-delay:-2.34s"/><rect x="686.8" y="77.0" width="6.4" height="30.0" rx="3.2" fill="url(#svEmber)" class="sv-bar" style="transform-origin:690.0px 92px;animation-duration:2.41s;animation-delay:-2.52s"/><rect x="700.8" y="83.0" width="6.4" height="18.0" rx="3.2" fill="url(#svEmber)" class="sv-bar" style="transform-origin:704.0px 92px;animation-duration:1.45s;animation-delay:-2.70s"/><rect x="714.8" y="81.0" width="6.4" height="22.0" rx="3.2" fill="url(#svEmber)" class="sv-bar" style="transform-origin:718.0px 92px;animation-duration:1.69s;animation-delay:-2.88s"/><rect x="728.8" y="85.0" width="6.4" height="14.0" rx="3.2" fill="url(#svEmber)" class="sv-bar" style="transform-origin:732.0px 92px;animation-duration:1.93s;animation-delay:-3.06s"/><rect x="742.8" y="87.0" width="6.4" height="10.0" rx="3.2" fill="url(#svEmber)" class="sv-bar" style="transform-origin:746.0px 92px;animation-duration:2.17s;animation-delay:-3.24s"/>
+
+      <!-- Live Dictation Transcript Box -->
+      <rect x="438" y="138" width="366" height="44" rx="9" fill="#141824" stroke="#252B3D" stroke-width="1"/>
+      <text x="454" y="152" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.2" font-weight="600" letter-spacing="1.1" fill="#747C94">LIVE TRANSCRIPT · ZERO CLOUD</text>
+      <g clip-path="url(#svTextReveal)">
+        <text x="454" y="170" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#F4F1EA">Fast local voice notes, zero cloud lag.</text>
+      </g>
+      <rect x="455" y="158" width="2.2" height="14" rx="1" fill="#FDBA74" class="sv-caret"/>
+    </g>
+  </g>
+
+  <rect x="0.5" y="0.5" width="839" height="214" rx="16" fill="none" stroke="#E2DFD7" stroke-width="1"/>
+</svg>

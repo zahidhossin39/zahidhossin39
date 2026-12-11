@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 215" width="840" height="215" role="img" aria-label="Sky Shot — Fast cross-platform screenshot tool with Smart Redact and offline OCR">
+  <defs>
+    <linearGradient id="skCard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF8F4"/>
+      <stop offset="100%" stop-color="#F3F0E8"/>
+    </linearGradient>
+    <radialGradient id="skGlow" cx="18%" cy="14%" r="55%">
+      <stop offset="0%" stop-color="#82D3E3" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#82D3E3" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="skStageBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#08121B"/>
+      <stop offset="65%" stop-color="#0F1C27"/>
+      <stop offset="100%" stop-color="#112734"/>
+    </linearGradient>
+    <radialGradient id="skDawn" cx="84%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="#FFB53C" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#F38B6B" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#08121B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="skBeamTrail" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#82D3E3" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#82D3E3" stop-opacity="0.34"/>
+    </linearGradient>
+    <clipPath id="skClip">
+      <rect x="0.5" y="0.5" width="839" height="214" rx="16"/>
+    </clipPath>
+    <clipPath id="skScanArea">
+      <rect x="444" y="56" width="354" height="122" rx="8"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .sk-beam { animation: skSweep 6.4s ease-in-out -2.4s infinite; }
+    .sk-flash1 { animation: skFlashOne 6.4s ease-in-out -2.4s infinite; }
+    .sk-redact1 { animation: skBarOne 6.4s ease-in-out -2.4s infinite; }
+    .sk-flash2 { animation: skFlashTwo 6.4s ease-in-out -2.4s infinite; }
+    .sk-redact2 { animation: skBarTwo 6.4s ease-in-out -2.4s infinite; }
+    .sk-toast { animation: skToastShow 6.4s ease-in-out -2.4s infinite; }
+    .sk-frame { animation: skBracketPulse 6.4s ease-in-out -2.4s infinite; }
+    @keyframes skSweep {
+      0%, 8% { transform: translateY(-28px); opacity: 0; }
+      14% { opacity: 1; }
+      58% { transform: translateY(122px); opacity: 1; }
+      66%, 100% { transform: translateY(130px); opacity: 0; }
+    }
+    @keyframes skFlashOne {
+      0%, 22% { opacity: 0; }
+      26%, 32% { opacity: 0.92; }
+      36%, 100% { opacity: 0; }
+    }
+    @keyframes skBarOne {
+      0%, 31% { opacity: 0; }
+      35%, 88% { opacity: 1; }
+      95%, 100% { opacity: 0; }
+    }
+    @keyframes skFlashTwo {
+      0%, 40% { opacity: 0; }
+      44%, 50% { opacity: 0.92; }
+      54%, 100% { opacity: 0; }
+    }
+    @keyframes skBarTwo {
+      0%, 49% { opacity: 0; }
+      53%, 88% { opacity: 1; }
+      95%, 100% { opacity: 0; }
+    }
+    @keyframes skToastShow {
+      0%, 54% { opacity: 0; transform: translateY(4px); }
+      62%, 86% { opacity: 1; transform: translateY(0); }
+      94%, 100% { opacity: 0; transform: translateY(4px); }
+    }
+    @keyframes skBracketPulse {
+      0%, 100% { opacity: 0.72; }
+      25%, 55% { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+    @media (prefers-reduced-motion: reduce) {
+      .sk-beam { transform: translateY(62px); opacity: 0.85; }
+      .sk-redact1, .sk-redact2, .sk-toast { opacity: 1; transform: none; }
+      .sk-flash1, .sk-flash2 { opacity: 0; }
+    }
+  </style>
+
+  <g clip-path="url(#skClip)">
+    <rect width="840" height="215" fill="url(#skCard)"/>
+    <rect width="840" height="215" fill="url(#skGlow)"/>
+    <line x1="24" y1="1.2" x2="816" y2="1.2" stroke="rgba(255,255,255,0.9)" stroke-width="1"/>
+
+    <!-- LEFT EDITORIAL SIDE -->
+    <!-- Custom Sky Shot Viewfinder & Dawn Sun Aperture Icon -->
+    <g transform="translate(28, 24)">
+      <rect width="38" height="38" rx="9" fill="#08121B" stroke="#1E3A4A" stroke-width="1"/>
+      <path d="M 10 14 V 10 H 14 M 24 10 H 28 V 14 M 28 24 V 28 H 24 M 14 28 H 10 V 24" fill="none" stroke="#82D3E3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="19" cy="19" r="4.6" fill="#FFB53C"/>
+      <circle cx="19" cy="19" r="7.2" fill="none" stroke="#FFD49A" stroke-opacity="0.4" stroke-width="1"/>
+    </g>
+
+    <text x="78" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20.5" font-weight="700" fill="#151722">Sky Shot</text>
+    <rect x="174" y="25.5" width="66" height="19" rx="9.5" fill="rgba(14,116,144,0.09)" stroke="rgba(14,116,144,0.32)" stroke-width="1"/>
+    <text x="207" y="38.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.9" fill="#0E7490">FLAGSHIP</text>
+    <text x="78" y="59" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#0E7490">Screenshot Studio · Smart Redact · Offline OCR</text>
+
+    <text x="28" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#2A2E3E">Fast cross-platform capture with instant blur and redact.</text>
+    <text x="28" y="107" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.8" fill="#50576A">Detects sensitive keys automatically and grabs offline text.</text>
+
+    <rect x="28.0" y="124.0" width="58" height="23.0" rx="6.5" fill="#EFECE3" stroke="rgba(14,116,144,0.32)" stroke-width="1"/>
+  <text x="57.0" y="139.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.8" font-weight="500" fill="#303647">Tauri 2</text>
+  <rect x="93.0" y="124.0" width="46" height="23.0" rx="6.5" fill="#EFECE3" stroke="#DCD7CA" stroke-width="1"/>
+  <text x="116.0" y="139.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.8" font-weight="500" fill="#303647">Rust</text>
+  <rect x="146.0" y="124.0" width="90" height="23.0" rx="6.5" fill="#EFECE3" stroke="#DCD7CA" stroke-width="1"/>
+  <text x="191.0" y="139.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.8" font-weight="500" fill="#303647">Smart Redact</text>
+  <rect x="243.0" y="124.0" width="82" height="23.0" rx="6.5" fill="#EFECE3" stroke="#DCD7CA" stroke-width="1"/>
+  <text x="284.0" y="139.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.8" font-weight="500" fill="#303647">Offline OCR</text>
+
+    <line x1="28" y1="166" x2="398" y2="166" stroke="#D8D3C6" stroke-width="1"/>
+    <text x="28" y="188" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.8" fill="#50576A">v1.5.0 · 18 releases · 1 ★ · Win · Mac · Linux</text>
+    <text x="398" y="188" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#0E7490">Explore ↗</text>
+
+    <!-- RIGHT ANIMATED LIVE STAGE -->
+    <g>
+      <rect x="420" y="16" width="402" height="183" rx="12" fill="url(#skStageBg)" stroke="#D8D3C6" stroke-width="1"/>
+      <rect x="421" y="17" width="400" height="181" rx="11" fill="url(#skDawn)"/>
+
+      <!-- Top Capture Bar -->
+      <circle cx="437" cy="32" r="3" fill="#2A4656"/>
+      <circle cx="448" cy="32" r="3" fill="#2A4656"/>
+      <circle cx="459" cy="32" r="3" fill="#2A4656"/>
+      <text x="474" y="35.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="1.1" fill="#8DB0C0">SKY SHOT · VIEWFINDER</text>
+
+      <rect x="678" y="22.5" width="84" height="19" rx="9.5" fill="rgba(130,211,227,0.12)" stroke="rgba(130,211,227,0.42)" stroke-width="1"/>
+      <text x="720" y="35.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" font-weight="700" fill="#82D3E3">SMART REDACT</text>
+      <rect x="768" y="22.5" width="38" height="19" rx="9.5" fill="rgba(255,181,60,0.14)" stroke="rgba(255,181,60,0.44)" stroke-width="1"/>
+      <text x="787" y="35.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.6" font-weight="700" fill="#FFD49A">OCR</text>
+
+      <line x1="421" y1="48" x2="821" y2="48" stroke="#183242" stroke-width="1"/>
+
+      <!-- Captured Code Window -->
+      <rect x="444" y="56" width="354" height="122" rx="8" fill="#071018" stroke="#193446" stroke-width="1"/>
+
+      <!-- Viewfinder Corner Brackets -->
+      <g class="sk-frame" fill="none" stroke="#82D3E3" stroke-width="2" stroke-linecap="round">
+        <path d="M 441 68 V 53 H 456"/>
+        <path d="M 786 53 H 801 V 68"/>
+        <path d="M 801 166 V 181 H 786"/>
+        <path d="M 456 181 H 441 V 166"/>
+      </g>
+      <text x="786" y="70" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.5" fill="#5D8496">840 × 520</text>
+
+      <!-- Config Rows Inside Capture -->
+      <text x="460" y="81" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.8" fill="#6F93A4">MODE     =</text>
+      <text x="536" y="81" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.8" fill="#82D3E3">"local-offline"</text>
+
+      <text x="460" y="106" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.8" fill="#6F93A4">API_KEY  =</text>
+      <text x="536" y="106" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.8" fill="#FFD49A">sk_live_94xK8m2Q7p</text>
+      <!-- Coral Alert Flash + Solid Black Redact Bar (Secret 1) -->
+      <rect x="532" y="93" width="154" height="18" rx="4" fill="#FF5D5D" class="sk-flash1"/>
+      <g class="sk-redact1">
+        <rect x="532" y="93" width="154" height="18" rx="4" fill="#020508" stroke="#82D3E3" stroke-opacity="0.55" stroke-width="1"/>
+        <text x="609" y="105.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.5" font-weight="700" letter-spacing="1.2" fill="#82D3E3">REDACTED</text>
+      </g>
+
+      <text x="460" y="131" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.8" fill="#6F93A4">OCR_LANG =</text>
+      <text x="536" y="131" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.8" fill="#82D3E3">"en-us · instant"</text>
+
+      <text x="460" y="156" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.8" fill="#6F93A4">GH_TOKEN =</text>
+      <text x="536" y="156" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.8" fill="#FFD49A">ghp_82vP9qR4nT6w</text>
+      <!-- Coral Alert Flash + Solid Black Redact Bar (Secret 2) -->
+      <rect x="532" y="143" width="154" height="18" rx="4" fill="#FF5D5D" class="sk-flash2"/>
+      <g class="sk-redact2">
+        <rect x="532" y="143" width="154" height="18" rx="4" fill="#020508" stroke="#82D3E3" stroke-opacity="0.55" stroke-width="1"/>
+        <text x="609" y="155.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.5" font-weight="700" letter-spacing="1.2" fill="#82D3E3">REDACTED</text>
+      </g>
+
+      <!-- Sweeping Cyan Laser Scan Curtain (clipped cleanly inside code window) -->
+      <g clip-path="url(#skScanArea)">
+        <g class="sk-beam">
+          <rect x="444" y="34" width="354" height="26" fill="url(#skBeamTrail)"/>
+          <line x1="444" y1="60" x2="798" y2="60" stroke="#82D3E3" stroke-width="2"/>
+          <line x1="690" y1="60" x2="792" y2="60" stroke="#FFB53C" stroke-width="2" opacity="0.85"/>
+        </g>
+      </g>
+
+      <!-- Completion Toast Pill -->
+      <g class="sk-toast">
+        <rect x="646" y="160" width="142" height="16" rx="8" fill="#0F232F" stroke="#FFB53C" stroke-opacity="0.65" stroke-width="1"/>
+        <circle cx="656" cy="168" r="2.6" fill="#FFB53C"/>
+        <text x="664" y="171.2" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.2" font-weight="700" fill="#FFD49A">2 SECRETS MASKED</text>
+      </g>
+    </g>
+  </g>
+
+  <rect x="0.5" y="0.5" width="839" height="214" rx="16" fill="none" stroke="#E2DFD7" stroke-width="1"/>
+</svg>

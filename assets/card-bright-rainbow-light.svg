@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 198" width="410" height="198" role="img" aria-label="Bright Rainbow — Slingshot effort slider and quota monitor plugin for Antigravity">
+  <defs>
+    <linearGradient id="brBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF8F4"/>
+      <stop offset="100%" stop-color="#F3F0E8"/>
+    </linearGradient>
+    <radialGradient id="brAura" cx="85%" cy="18%" r="60%">
+      <stop offset="0%" stop-color="#D97706" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#D97706" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="brClip">
+      <rect x="0.5" y="0.5" width="409" height="197" rx="16"/>
+    </clipPath>
+    <path id="brArc" d="M 284 96 Q 316 26, 366 49"/><path id="brKoiPath" d="M 278 126 Q 329 114, 380 128"/>
+  </defs>
+  <style>
+    .br-peak { animation: brTowerHit 3.4s ease-in-out infinite; }
+@keyframes brTowerHit { 0%, 78%, 100% { opacity: 0.88; } 88% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+
+  <g clip-path="url(#brClip)">
+    <rect width="410" height="198" fill="url(#brBg)"/>
+    <rect width="410" height="198" fill="url(#brAura)"/>
+    <line x1="20" y1="1.2" x2="390" y2="1.2" stroke="rgba(255,255,255,0.9)" stroke-width="1"/>
+
+    <!-- Left Content -->
+    <rect x="20" y="20" width="30" height="30" rx="8.5" fill="#1F1722" stroke="#D97706" stroke-opacity="0.38" stroke-width="1"/>
+    <g transform="translate(27, 27)"><path d="M 2.5 12 A 5.5 5.5 0 0 1 13.5 12" fill="none" stroke="#F87171" stroke-width="1.8" stroke-linecap="round"/><path d="M 4.5 12 A 3.5 3.5 0 0 1 11.5 12" fill="none" stroke="#FBBF24" stroke-width="1.7" stroke-linecap="round"/><circle cx="8" cy="12" r="1.4" fill="#6366F1"/></g>
+
+    <text x="58" y="40.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17.5" font-weight="700" fill="#151722">Bright Rainbow</text>
+
+    <text x="20" y="75" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" fill="#2A2E3E">Slingshot effort slider and quota</text>
+    <text x="20" y="93" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" fill="#50576A">chips built for Antigravity.</text>
+
+    <rect x="20.0" y="121.0" width="56" height="22.0" rx="6.5" fill="#EFECE3" stroke="#DCD7CA" stroke-width="1"/>
+  <text x="48.0" y="136.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.3" font-weight="500" fill="#303647">Node.js</text>
+  <rect x="82.0" y="121.0" width="78" height="22.0" rx="6.5" fill="#EFECE3" stroke="#DCD7CA" stroke-width="1"/>
+  <text x="121.0" y="136.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.3" font-weight="500" fill="#303647">CDP Sidecar</text>
+  <rect x="166.0" y="121.0" width="48" height="22.0" rx="6.5" fill="#EFECE3" stroke="#DCD7CA" stroke-width="1"/>
+  <text x="190.0" y="136.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.3" font-weight="500" fill="#303647">Plugin</text>
+
+    <!-- Right Animated Motif Stage -->
+    <rect x="268" y="18" width="122" height="126" rx="12" fill="#0C1018" stroke="#D8D3C6" stroke-width="1"/>
+    
+      <!-- Slingshot Fork & Trajectory Arc -->
+      <path d="M 284 106 V 96 M 284 96 L 279 88 M 284 96 L 289 88" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M 284 96 Q 316 26, 366 49" fill="none" stroke="#FBBF24" stroke-opacity="0.45" stroke-width="1.3" stroke-dasharray="3 4"/>
+
+      <!-- 4 Effort Towers (Low -> Max) -->
+      <rect x="303" y="90" width="12" height="18" rx="3" fill="#6366F1" opacity="0.88"/>
+      <rect x="321" y="79" width="12" height="29" rx="3" fill="#8B5CF6" opacity="0.92"/>
+      <rect x="339" y="66" width="12" height="42" rx="3" fill="#FBBF24" opacity="0.94"/>
+      <rect x="357" y="52" width="14" height="56" rx="3.5" fill="#F87171" class="br-peak"/>
+
+      <!-- Launching Ember Orb -->
+      <circle r="4.2" fill="#FBBF24" stroke="#FFFBEB" stroke-width="1">
+        <animateMotion dur="3.4s" begin="-1.3s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.22 0.78 0.35 1">
+          <mpath href="#brArc"/>
+        </animateMotion>
+      </circle>
+
+      <!-- Tiny Swimming Ink Koi Along Quiet Current -->
+      <path d="M 278 126 Q 329 114, 380 128" fill="none" stroke="#6366F1" stroke-opacity="0.26" stroke-width="1.2"/>
+      <g>
+        <path d="M -5 0 C -2 -2.6, 2 -2.6, 5 0 C 2 2.6, -2 2.6, -5 0 Z M -5 0 L -8.2 -2.4 L -7.4 0 L -8.2 2.4 Z" fill="#F87171" opacity="0.9"/>
+        <animateMotion dur="6.2s" begin="-2.6s" repeatCount="indefinite" rotate="auto">
+          <mpath href="#brKoiPath"/>
+        </animateMotion>
+      </g>
+    
+
+    <!-- Footer Metadata -->
+    <line x1="20" y1="158" x2="390" y2="158" stroke="#D8D3C6" stroke-width="1"/>
+    <circle cx="25" cy="177" r="3" fill="#D97706"/>
+    <text x="35" y="180.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#50576A">Antigravity Plugin</text>
+    <text x="390" y="180.5" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600" fill="#DC2626">View repo ↗</text>
+  </g>
+
+  <rect x="0.5" y="0.5" width="409" height="197" rx="16" fill="none" stroke="#E2DFD7" stroke-width="1"/>
+</svg>

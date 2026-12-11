@@ -1,33 +1,98 @@
-# Hey, I'm Zaid Hossain
+<p align="center">
+  <a href="https://zaidhossain.com">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
+      <img src="./assets/hero-dark.svg" alt="Zaid Hossain — Independent builder of local-first desktop apps, web tools, and AI automations" width="100%" />
+    </picture>
+  </a>
+</p>
 
-I build **local-first desktop apps, web tools, and AI automation systems** — and document the real builds (including what broke) on YouTube.
+<p align="center">
+  <a href="https://zaidhossain.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dock-website-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/dock-website-light.svg" /><img src="./assets/dock-website-dark.svg" alt="Website — zaidhossain.com" width="164" /></picture></a>&nbsp;<a href="https://www.youtube.com/@Zaid_Hossain"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dock-youtube-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/dock-youtube-light.svg" /><img src="./assets/dock-youtube-dark.svg" alt="YouTube — @Zaid_Hossain" width="164" /></picture></a> <a href="https://www.linkedin.com/in/zaid-hossain"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dock-linkedin-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/dock-linkedin-light.svg" /><img src="./assets/dock-linkedin-dark.svg" alt="LinkedIn — in/zaid-hossain" width="164" /></picture></a>&nbsp;<a href="mailto:hello.zaidhossain@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dock-email-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/dock-email-light.svg" /><img src="./assets/dock-email-dark.svg" alt="Email — hello.zaidhossain@gmail.com" width="164" /></picture></a>
+</p>
 
-**[Website](https://zaidhossain.com)** · **[YouTube @Zaid_Hossain](https://www.youtube.com/@Zaid_Hossain)** · **[LinkedIn](https://www.linkedin.com/in/zaid-hossain)** · **[Email](mailto:hello.zaidhossain@gmail.com)**
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-flagship-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/divider-flagship-light.svg" />
+    <img src="./assets/divider-flagship-dark.svg" alt="Flagship Products" width="100%" />
+  </picture>
+</p>
 
----
+<p align="center">
+  <a href="https://zaidhossain.com/silent-voice/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-silent-voice-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/card-silent-voice-light.svg" />
+      <img src="./assets/card-silent-voice-dark.svg" alt="Silent Voice — Local-first offline voice dictation and TTS desktop app" width="100%" />
+    </picture>
+  </a><br />
+  <sub><a href="https://zaidhossain.com/silent-voice/">Silent Voice Website</a> &nbsp;·&nbsp; <a href="https://github.com/zahidhossin39/Silent-Voice">Source Repository</a></sub>
+</p>
 
-### Shipped Products & Flagship Builds
+<p align="center">
+  <a href="https://zaidhossain.com/skyshot/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-skyshot-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/card-skyshot-light.svg" />
+      <img src="./assets/card-skyshot-dark.svg" alt="Sky Shot — Cross-platform screenshot tool with Smart Redact and offline OCR" width="100%" />
+    </picture>
+  </a><br />
+  <sub><a href="https://zaidhossain.com/skyshot/">Sky Shot Website</a> &nbsp;·&nbsp; <a href="https://github.com/zahidhossin39/SkyShot">Source Repository</a></sub>
+</p>
 
-| Project | What It Does | Links |
-|---|---|---|
-| **Silent Voice** | Local-first offline voice dictation & TTS desktop app (Tauri 2 + Rust + whisper.cpp + Piper) | [Website](https://zaidhossain.com/silent-voice/) · [Repo](https://github.com/zahidhossin39/Silent-Voice) |
-| **Sky Shot** | Fast cross-platform screenshot tool with instant blur/redact & offline OCR | [Website](https://zaidhossain.com/skyshot/) · [Repo](https://github.com/zahidhossin39/SkyShot) |
-| **Musely** | Clean Material 3 Android music player built with Kotlin & Jetpack Compose | [Repo](https://github.com/zahidhossin39/musely) |
-| **Computer-Auto** | Local-first Windows voice & GUI automation agent with offline STT + Vision fallback | [Repo](https://github.com/zahidhossin39/Computer-Auto) |
-| **Bright Rainbow** | Slingshot effort slider & quota monitor plugin for Antigravity | [Repo](https://github.com/zahidhossin39/bright-rainbow) |
-| **Cadence** | Seam-aware break reminders & Flowtime focus sessions (Tauri + Rust) | [Repo](https://github.com/zahidhossin39/cadence) |
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-studio-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/divider-studio-light.svg" />
+    <img src="./assets/divider-studio-dark.svg" alt="Studio Builds" width="100%" />
+  </picture>
+</p>
 
----
+<p align="center">
+  <a href="https://github.com/zahidhossin39/musely"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-musely-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-musely-light.svg" /><img src="./assets/card-musely-dark.svg" alt="Musely — Clean Material 3 Android music player" width="410" /></picture></a> <a href="https://github.com/zahidhossin39/Computer-Auto"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-computer-auto-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-computer-auto-light.svg" /><img src="./assets/card-computer-auto-dark.svg" alt="Computer-Auto — Local-first Windows voice and GUI automation agent" width="410" /></picture></a><br />
+  <a href="https://github.com/zahidhossin39/bright-rainbow"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-bright-rainbow-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-bright-rainbow-light.svg" /><img src="./assets/card-bright-rainbow-dark.svg" alt="Bright Rainbow — Slingshot effort slider and quota plugin for Antigravity" width="410" /></picture></a> <a href="https://github.com/zahidhossin39/cadence"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-cadence-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-cadence-light.svg" /><img src="./assets/card-cadence-dark.svg" alt="Cadence — Seam-aware break reminders and Flowtime focus sessions" width="410" /></picture></a>
+</p>
 
-### Core Stack
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-river-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/divider-river-light.svg" />
+    <img src="./assets/divider-river-dark.svg" alt="Contribution River" width="100%" />
+  </picture>
+</p>
 
-**Desktop & Mobile:** Rust · Tauri 2 · Kotlin · Jetpack Compose  
-**Web:** TypeScript · React · Next.js · Astro · Tailwind CSS  
-**AI & Automation:** Python · whisper.cpp · llama.cpp · ONNX · AI Coding Agents
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/river-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/river-light.svg" />
+    <img src="./assets/river-dark.svg" alt="Live 52-week GitHub Contribution River and language breakdown" width="100%" />
+  </picture>
+</p>
 
----
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-stack-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/divider-stack-light.svg" />
+    <img src="./assets/divider-stack-dark.svg" alt="Core Stack" width="100%" />
+  </picture>
+</p>
 
-### Work With Me
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg" />
+    <img src="./assets/stack-dark.svg" alt="Core Stack: Rust, Tauri 2, Kotlin, TypeScript, React, Next.js, Astro, Python, whisper.cpp, llama.cpp, ONNX" width="100%" />
+  </picture>
+</p>
 
-Need a custom web app, desktop utility, or AI workflow for your business?  
-Book a call or reach out at **[zaidhossain.com](https://zaidhossain.com)**.
+<p align="center">
+  <a href="https://zaidhossain.com">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/footer-light.svg" />
+      <img src="./assets/footer-dark.svg" alt="Need a custom website, desktop app, or AI automation? Work with me at zaidhossain.com" width="100%" />
+    </picture>
+  </a>
+</p>
