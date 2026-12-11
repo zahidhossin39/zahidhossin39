@@ -12,7 +12,7 @@
       <stop offset="100%" stop-color="#0B0D14" stop-opacity="0"/>
     </linearGradient>
     <radialGradient id="hMoonAura" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FAF6EB" stop-opacity="0.92"/>
+      <stop offset="0%" stop-color="#FAF6EB" stop-opacity="0.94"/>
       <stop offset="32%" stop-color="#F0C451" stop-opacity="0.34"/>
       <stop offset="100%" stop-color="#F0C451" stop-opacity="0"/>
     </radialGradient>
@@ -26,16 +26,11 @@
       <stop offset="50%" stop-color="#1D263B" stop-opacity="0.34"/>
       <stop offset="100%" stop-color="#1D263B" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="hRiverGrad" x1="1" y1="0" x2="0" y2="0">
-      <stop offset="0%" stop-color="#F0C451" stop-opacity="0.92"/>
-      <stop offset="42%" stop-color="#67E8F9" stop-opacity="0.82"/>
-      <stop offset="78%" stop-color="#8B7CF6" stop-opacity="0.62"/>
-      <stop offset="100%" stop-color="#F0C451" stop-opacity="0.25"/>
-    </linearGradient>
-    <linearGradient id="hRiverSoft" x1="1" y1="0" x2="0" y2="0">
-      <stop offset="0%" stop-color="#F0C451" stop-opacity="0.34"/>
-      <stop offset="50%" stop-color="#67E8F9" stop-opacity="0.26"/>
-      <stop offset="100%" stop-color="#8B7CF6" stop-opacity="0.06"/>
+    <linearGradient id="hHorizonBeam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F0C451" stop-opacity="0"/>
+      <stop offset="38%" stop-color="#F0C451" stop-opacity="0.92"/>
+      <stop offset="70%" stop-color="#67E8F9" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#67E8F9" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="hBrushGrad" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#F0C451"/>
@@ -54,8 +49,6 @@
     <clipPath id="hNameClip">
       <path d="M1.37 45.88Q0.5 45.88 0.16 45.38Q-0.18 44.89 0.19 44.08L18.11 4.09Q18.48 3.1 17.43 3.1H11.23Q8.94 3.1 7.05 4.56Q5.15 6.01 3.91 10.11L2.98 13.21Q2.8 14.01 2.12 14.01Q1.19 14.01 1.31 12.96L2.43 1.43Q2.55 0 3.48 0Q3.91 0 4.29 0.31Q4.66 0.62 5.56 0.93Q6.46 1.24 8.44 1.24H22.14Q23.01 1.24 23.35 1.71Q23.69 2.17 23.32 3.04L5.4 43.03Q5.03 44.02 6.08 44.02H12.97Q14.7 44.02 16.38 43.52Q18.05 43.03 19.35 41.45Q20.65 39.87 21.27 36.7L22.08 32.55Q22.27 31.74 23.01 31.74Q23.88 31.74 23.75 32.8L23.01 44.45Q22.89 45.88 21.46 45.88ZM32.41 46.44Q29.8 46.44 28.13 44.8Q26.45 43.15 26.45 40.42Q26.45 37.76 28.13 35.37Q29.8 32.98 32.72 31.06Q35.63 29.14 39.35 27.96Q40.16 27.71 40.16 26.91V21.27Q40.16 18.29 39.23 17.02Q38.3 15.75 36.68 15.75Q35.13 15.75 33.86 17.14Q32.59 18.54 32.03 21.82Q31.72 23.81 30.7 24.71Q29.68 25.61 28.62 25.61Q26.89 25.61 26.89 23.87Q26.89 22.07 27.91 20.31Q28.93 18.54 30.61 17.08Q32.28 15.62 34.27 14.76Q36.25 13.89 38.23 13.89Q44.37 13.89 44.37 21.02V39.99Q44.37 42.59 45.67 42.59Q46.48 42.59 47.16 41.51Q47.84 40.42 47.84 37.82Q47.84 36.83 48.65 36.83Q49.39 36.83 49.39 37.88Q49.39 42.41 47.81 44.42Q46.23 46.44 44.25 46.44Q42.76 46.44 41.89 45.23Q41.02 44.02 40.71 42.35Q40.65 41.73 40.19 41.7Q39.72 41.66 39.29 42.28Q37.8 44.33 36.25 45.38Q34.7 46.44 32.41 46.44ZM34.08 43.59Q35.69 43.59 37.06 42.44Q38.42 41.29 39.29 39.37Q40.16 37.45 40.16 35.03V30.5Q40.16 29.33 38.85 29.82Q35.07 31.19 33 33.57Q30.92 35.96 30.92 39.31Q30.92 43.59 34.08 43.59ZM56.37 8.37Q55.07 8.37 54.17 7.44Q53.27 6.51 53.27 5.08Q53.27 3.66 54.17 2.76Q55.07 1.86 56.37 1.86Q57.67 1.86 58.54 2.76Q59.41 3.66 59.41 5.08Q59.41 6.51 58.54 7.44Q57.67 8.37 56.37 8.37ZM51.16 45.88Q50.23 45.88 50.23 45.2Q50.23 44.64 51.04 44.45L51.78 44.33Q53.33 44.08 53.77 43.56Q54.2 43.03 54.2 41.73V20.89Q54.2 19.78 53.86 19.38Q53.52 18.97 52.65 18.85L51.35 18.66Q50.54 18.6 50.54 17.98Q50.54 17.48 51.54 17.3Q53.46 16.99 54.64 16.31Q55.81 15.62 56.93 14.63Q57.49 14.07 57.86 14.07Q58.42 14.07 58.42 14.82V41.73Q58.42 43.03 58.79 43.59Q59.16 44.14 60.22 44.27L61.77 44.45Q62.45 44.58 62.45 45.14Q62.45 45.88 61.52 45.88ZM73.95 46.44Q71.22 46.44 69.09 44.55Q66.95 42.66 65.77 39.28Q64.59 35.9 64.59 31.43Q64.59 26.23 66.2 22.29Q67.81 18.35 70.67 16.12Q73.52 13.89 77.11 13.89Q77.98 13.89 78.85 14.04Q79.72 14.2 80.52 14.57Q81.52 15.07 81.52 14.14V6.2Q81.52 5.08 81.18 4.65Q80.83 4.22 79.97 4.15L78.35 3.97Q77.67 3.84 77.67 3.22Q77.67 2.6 78.35 2.48Q80.34 2.11 81.55 1.61Q82.76 1.12 83.56 0.62Q84.55 0 85.05 0Q85.73 0 85.73 0.99V39.99Q85.73 42.59 87.03 42.59Q87.84 42.59 88.52 41.51Q89.2 40.42 89.2 37.82Q89.2 36.83 90.01 36.83Q90.75 36.83 90.75 37.88Q90.75 42.41 89.2 44.42Q87.65 46.44 85.67 46.44Q83.87 46.44 82.94 45.23Q82.01 44.02 81.7 42.35Q81.64 41.85 81.27 41.82Q80.9 41.79 80.59 42.28Q78.85 44.7 77.42 45.57Q76 46.44 73.95 46.44ZM75.32 43.59Q76.93 43.59 78.32 42.5Q79.72 41.42 80.62 39.56Q81.52 37.7 81.52 35.4V21.45Q81.52 18.66 80.25 17.05Q78.97 15.44 76.93 15.44Q73.46 15.44 71.32 19.5Q69.18 23.56 69.18 30.57Q69.18 36.95 70.82 40.27Q72.46 43.59 75.32 43.59ZM102.91 45.88Q101.98 45.88 101.98 45.2Q101.98 44.64 102.79 44.45L104.21 44.21Q105.52 43.96 105.92 43.52Q106.32 43.09 106.32 41.79V5.33Q106.32 4.03 105.92 3.6Q105.52 3.16 104.21 2.91L102.79 2.67Q101.98 2.48 101.98 1.92Q101.98 1.24 102.91 1.24H114.26Q115.19 1.24 115.19 1.98Q115.19 2.54 114.51 2.67L112.83 2.91Q111.53 3.1 111.13 3.6Q110.72 4.09 110.72 5.39V20.96Q110.72 21.82 111.59 21.82H123.87Q124.74 21.82 124.74 20.96V5.39Q124.74 4.09 124.33 3.6Q123.93 3.1 122.63 2.91L120.95 2.67Q120.27 2.54 120.27 1.98Q120.27 1.24 121.2 1.24H132.55Q133.48 1.24 133.48 1.92Q133.48 2.48 132.67 2.67L131.25 2.91Q129.94 3.16 129.54 3.6Q129.14 4.03 129.14 5.33V41.79Q129.14 43.09 129.54 43.52Q129.94 43.96 131.25 44.21L132.67 44.45Q133.48 44.64 133.48 45.2Q133.48 45.88 132.55 45.88H121.2Q120.27 45.88 120.27 45.14Q120.27 44.58 120.95 44.45L122.63 44.21Q123.93 44.02 124.33 43.52Q124.74 43.03 124.74 41.73V24.55Q124.74 23.68 123.87 23.68H111.59Q110.72 23.68 110.72 24.55V41.73Q110.72 43.03 111.13 43.52Q111.53 44.02 112.83 44.21L114.51 44.45Q115.19 44.58 115.19 45.14Q115.19 45.88 114.26 45.88ZM145.73 46.44Q142.56 46.44 140.05 44.3Q137.54 42.16 136.05 38.44Q134.57 34.72 134.57 30.13Q134.57 25.54 136.05 21.89Q137.54 18.23 140.08 16.06Q142.63 13.89 145.73 13.89Q148.89 13.89 151.4 16.06Q153.91 18.23 155.4 21.89Q156.89 25.54 156.89 30.13Q156.89 34.72 155.43 38.44Q153.97 42.16 151.43 44.3Q148.89 46.44 145.73 46.44ZM145.73 44.89Q152.17 44.89 152.17 30.13Q152.17 15.44 145.73 15.44Q139.28 15.44 139.28 30.13Q139.28 44.89 145.73 44.89ZM166.16 46.44Q164.73 46.44 163.12 46.1Q161.51 45.76 160.52 45.26Q159.96 44.95 159.96 44.21L159.77 37.26Q159.77 36.21 160.58 36.21Q161.26 36.21 161.51 37.2Q162.56 41.6 164.08 43.21Q165.6 44.83 167.77 44.83Q169.57 44.83 170.75 43.43Q171.92 42.04 171.92 39.56Q171.92 37.08 170.56 35.15Q169.2 33.23 165.97 30.94Q162.75 28.77 161.26 26.57Q159.77 24.37 159.77 21.76Q159.77 18.23 162.25 16.06Q164.73 13.89 168.82 13.89Q170.06 13.89 171.24 14.17Q172.42 14.45 173.35 15.07Q173.91 15.44 173.91 16.06L174.03 22.88Q174.03 23.81 173.29 23.81Q172.85 23.81 172.67 23.53Q172.48 23.25 172.36 22.82Q171.12 18.79 169.88 17.21Q168.64 15.62 166.84 15.62Q165.23 15.62 164.17 16.74Q163.12 17.86 163.12 19.53Q163.12 21.7 164.42 23.31Q165.72 24.92 169.13 27.28Q172.23 29.51 173.82 32.09Q175.4 34.66 175.4 37.7Q175.4 41.66 172.85 44.05Q170.31 46.44 166.16 46.44ZM184.85 46.44Q183.43 46.44 181.82 46.1Q180.2 45.76 179.21 45.26Q178.65 44.95 178.65 44.21L178.47 37.26Q178.47 36.21 179.27 36.21Q179.96 36.21 180.2 37.2Q181.26 41.6 182.78 43.21Q184.3 44.83 186.47 44.83Q188.26 44.83 189.44 43.43Q190.62 42.04 190.62 39.56Q190.62 37.08 189.26 35.15Q187.89 33.23 184.67 30.94Q181.44 28.77 179.96 26.57Q178.47 24.37 178.47 21.76Q178.47 18.23 180.95 16.06Q183.43 13.89 187.52 13.89Q188.76 13.89 189.94 14.17Q191.12 14.45 192.05 15.07Q192.6 15.44 192.6 16.06L192.73 22.88Q192.73 23.81 191.98 23.81Q191.55 23.81 191.36 23.53Q191.18 23.25 191.05 22.82Q189.81 18.79 188.57 17.21Q187.33 15.62 185.54 15.62Q183.92 15.62 182.87 16.74Q181.82 17.86 181.82 19.53Q181.82 21.7 183.12 23.31Q184.42 24.92 187.83 27.28Q190.93 29.51 192.51 32.09Q194.09 34.66 194.09 37.7Q194.09 41.66 191.55 44.05Q189.01 46.44 184.85 46.44ZM202.87 46.44Q200.26 46.44 198.59 44.8Q196.92 43.15 196.92 40.42Q196.92 37.76 198.59 35.37Q200.26 32.98 203.18 31.06Q206.09 29.14 209.81 27.96Q210.62 27.71 210.62 26.91V21.27Q210.62 18.29 209.69 17.02Q208.76 15.75 207.15 15.75Q205.6 15.75 204.33 17.14Q203.05 18.54 202.5 21.82Q202.19 23.81 201.16 24.71Q200.14 25.61 199.09 25.61Q197.35 25.61 197.35 23.87Q197.35 22.07 198.37 20.31Q199.4 18.54 201.07 17.08Q202.74 15.62 204.73 14.76Q206.71 13.89 208.7 13.89Q214.83 13.89 214.83 21.02V39.99Q214.83 42.59 216.14 42.59Q216.94 42.59 217.62 41.51Q218.31 40.42 218.31 37.82Q218.31 36.83 219.11 36.83Q219.86 36.83 219.86 37.88Q219.86 42.41 218.28 44.42Q216.69 46.44 214.71 46.44Q213.22 46.44 212.35 45.23Q211.49 44.02 211.18 42.35Q211.11 41.73 210.65 41.7Q210.18 41.66 209.75 42.28Q208.26 44.33 206.71 45.38Q205.16 46.44 202.87 46.44ZM204.54 43.59Q206.15 43.59 207.52 42.44Q208.88 41.29 209.75 39.37Q210.62 37.45 210.62 35.03V30.5Q210.62 29.33 209.32 29.82Q205.53 31.19 203.46 33.57Q201.38 35.96 201.38 39.31Q201.38 43.59 204.54 43.59ZM226.83 8.37Q225.53 8.37 224.63 7.44Q223.73 6.51 223.73 5.08Q223.73 3.66 224.63 2.76Q225.53 1.86 226.83 1.86Q228.14 1.86 229 2.76Q229.87 3.66 229.87 5.08Q229.87 6.51 229 7.44Q228.14 8.37 226.83 8.37ZM221.63 45.88Q220.7 45.88 220.7 45.2Q220.7 44.64 221.5 44.45L222.25 44.33Q223.8 44.08 224.23 43.56Q224.66 43.03 224.66 41.73V20.89Q224.66 19.78 224.32 19.38Q223.98 18.97 223.11 18.85L221.81 18.66Q221.01 18.6 221.01 17.98Q221.01 17.48 222 17.3Q223.92 16.99 225.1 16.31Q226.28 15.62 227.39 14.63Q227.95 14.07 228.32 14.07Q228.88 14.07 228.88 14.82V41.73Q228.88 43.03 229.25 43.59Q229.62 44.14 230.68 44.27L232.23 44.45Q232.91 44.58 232.91 45.14Q232.91 45.88 231.98 45.88ZM235.05 45.88Q234.12 45.88 234.12 45.2Q234.12 44.64 234.93 44.45L235.67 44.33Q236.97 44.08 237.38 43.56Q237.78 43.03 237.78 41.73V20.89Q237.78 19.78 237.44 19.38Q237.1 18.97 236.23 18.85L234.93 18.66Q234.12 18.6 234.12 17.98Q234.12 17.48 235.11 17.3Q237.04 16.99 238.06 16.31Q239.08 15.62 240.2 14.63Q240.76 14.07 241.13 14.07Q241.69 14.07 241.69 14.82V17.61Q241.69 18.17 242.09 18.32Q242.49 18.48 242.99 17.98Q245.47 15.62 247.36 14.76Q249.25 13.89 251.36 13.89Q254.15 13.89 255.82 15.84Q257.5 17.79 257.5 21.58V41.73Q257.5 43.03 257.9 43.56Q258.3 44.08 259.6 44.27L260.97 44.45Q261.65 44.58 261.65 45.2Q261.65 45.88 260.91 45.88H250.49Q249.62 45.88 249.62 45.2Q249.62 44.58 250.3 44.45L251.17 44.33Q252.47 44.14 252.88 43.59Q253.28 43.03 253.28 41.73V22.26Q253.28 19.22 252.16 17.98Q251.05 16.74 249 16.74Q247.02 16.74 245.44 17.89Q243.86 19.03 242.93 20.93Q242 22.82 242 25.11V41.73Q242 43.03 242.4 43.59Q242.8 44.14 244.1 44.27L245.78 44.45Q246.46 44.58 246.46 45.14Q246.46 45.88 245.53 45.88Z" transform="translate(42, 72)"/>
     </clipPath>
-    <path id="hSparkPath1" d="M 910 248 C 770 232, 650 282, 480 274 C 310 266, 175 294, -10 282"/>
-    <path id="hSparkPath2" d="M 910 241 C 765 224, 646 273, 478 266 C 308 259, 175 286, -10 275"/>
   </defs>
 
   <style>
@@ -65,15 +58,18 @@
     .star-1 { animation: hTwinkle 3.8s ease-in-out infinite; }
     .star-2 { animation: hTwinkle 5.1s ease-in-out 1.2s infinite; }
     .star-3 { animation: hTwinkle 4.4s ease-in-out 2.4s infinite; }
-    .river-flow { stroke-dasharray: 220 780; animation: hRiverGlide 7.5s linear infinite; }
-    .river-flow2 { stroke-dasharray: 150 850; animation: hRiverGlide 10.5s linear -3.5s infinite; }
+    .mote-1 { animation: hDrift 6.8s ease-in-out infinite; }
+    .mote-2 { animation: hDrift 8.2s ease-in-out -2.6s infinite; }
+    .mote-3 { animation: hDrift 7.4s ease-in-out -4.8s infinite; }
+    .horizon-sweep { stroke-dasharray: 180 820; animation: hRailGlide 7.2s linear infinite; }
     .live-dot { transform-origin: 79px 48px; animation: hPulseDot 2.8s ease-in-out infinite; }
     .name-sheen { animation: hSheen 8.5s ease-in-out infinite; }
     @keyframes hSpinA { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     @keyframes hSpinB { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     @keyframes hBreathe { 0%, 100% { transform: scale(1); opacity: 0.88; } 50% { transform: scale(1.07); opacity: 1; } }
     @keyframes hTwinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.95; } }
-    @keyframes hRiverGlide { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 1000; } }
+    @keyframes hDrift { 0%, 100% { transform: translateY(4px); opacity: 0.22; } 50% { transform: translateY(-9px); opacity: 0.92; } }
+    @keyframes hRailGlide { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
     @keyframes hPulseDot { 0%, 100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(1.38); opacity: 0.45; } }
     @keyframes hSheen {
       0%, 62% { transform: translateX(-140px); opacity: 0; }
@@ -88,13 +84,15 @@
   <g clip-path="url(#hCardClip)">
     <rect width="900" height="310" fill="url(#hBg)"/>
 
-    <!-- Subtle Sky Starry-Night Ink Swirls around Moon (Right Hemisphere) -->
-    <g opacity="0.92">
+    <!-- Lunar Observatory Rings & Moonlit Mountain Scene (Right Hemisphere) -->
+    <g opacity="0.94">
       <circle cx="738" cy="102" r="118" fill="url(#hMoonAura)" class="moon-halo"/>
       <g class="swirl-a" fill="none" stroke-linecap="round">
         <circle cx="738" cy="102" r="64" stroke="rgba(244,241,234,0.15)" stroke-width="1.2" stroke-dasharray="58 26 24 38"/>
-        <circle cx="738" cy="102" r="88" stroke="rgba(240,196,81,0.24)" stroke-width="1.1" stroke-dasharray="84 42 18 46"/>
+        <circle cx="738" cy="102" r="88" stroke="rgba(240,196,81,0.24)" stroke-width="1.15" stroke-dasharray="84 42 18 46"/>
         <circle cx="738" cy="102" r="118" stroke="rgba(244,241,234,0.15)" stroke-width="1" stroke-dasharray="110 64 36 52"/>
+        <!-- Tiny Orbital Gold Satellite Dot on Outer Celestial Ring -->
+        <circle cx="826" cy="102" r="2.3" fill="#F0C451"/>
       </g>
       <g class="swirl-b" fill="none" stroke-linecap="round">
         <circle cx="738" cy="102" r="76" stroke="rgba(244,241,234,0.15)" stroke-width="0.9" stroke-dasharray="36 54 68 32"/>
@@ -107,6 +105,7 @@
       <circle cx="848" cy="46" r="1.5" fill="#67E8F9" class="star-3"/>
       <circle cx="868" cy="96" r="1.1" fill="#F7DB82" class="star-1"/>
       <circle cx="604" cy="118" r="1.0" fill="#F4F1EA" class="star-3"/>
+      <circle cx="668" cy="34" r="1.1" fill="#67E8F9" class="star-2"/>
 
       <!-- Full Moon Disc -->
       <circle cx="738" cy="102" r="40" fill="#FAF6EB" opacity="0.96"/>
@@ -135,36 +134,24 @@
         <ellipse cx="742" cy="101" rx="13" ry="4.5"/>
       </g>
 
+      <!-- Subtle Rising Gold Firefly Dust Near Ridge -->
+      <circle cx="672" cy="158" r="1.6" fill="#F7DB82" class="mote-1"/>
+      <circle cx="810" cy="166" r="1.4" fill="#F0C451" class="mote-2"/>
+      <circle cx="634" cy="196" r="1.3" fill="#67E8F9" class="mote-3"/>
+
       <!-- Left soft scrim so typography has pure gallery legibility -->
       <rect x="0" y="0" width="660" height="310" fill="url(#hSkyFade)"/>
     </g>
 
-    <!-- Luminous Flowing River Ribbon Threading Across Lower Canvas -->
-    <g fill="none" stroke-linecap="round">
-      <path d="M 910 248 C 770 232, 650 282, 480 274 C 310 266, 175 294, -10 282" stroke="#172236" stroke-width="18" opacity="0.62"/>
-      <path d="M 910 241 C 765 224, 646 273, 478 266 C 308 259, 175 286, -10 275" stroke="url(#hRiverSoft)" stroke-width="2.2"/>
-      <path d="M 910 258 C 775 244, 655 292, 484 284 C 314 276, 178 302, -10 291" stroke="url(#hRiverSoft)" stroke-width="1.6"/>
-      <path d="M 910 248 C 770 232, 650 282, 480 274 C 310 266, 175 294, -10 282" stroke="url(#hRiverGrad)" stroke-width="2.2" opacity="0.52"/>
-      <path d="M 910 248 C 770 232, 650 282, 480 274 C 310 266, 175 294, -10 282" pathLength="1000" stroke="url(#hRiverGrad)" stroke-width="2.8" class="river-flow"/>
-      <path d="M 910 241 C 765 224, 646 273, 478 266 C 308 259, 175 286, -10 275" pathLength="1000" stroke="#67E8F9" stroke-width="1.4" opacity="0.65" class="river-flow2"/>
-    </g>
+    <!-- Grounded Obsidian/Parchment Horizon Floor (Clean Studio Frame) -->
+    <path d="M -10 284 C 190 278, 390 282, 590 268 C 720 260, 820 264, 912 254 L 912 312 L -10 312 Z" fill="#070910" opacity="0.62"/>
 
-    <!-- Drifting River Light Sparks (SMIL hidden cleanly under prefers-reduced-motion) -->
-    <g class="smil-motion">
-      <circle r="2.6" fill="#F7DB82" opacity="0.92">
-        <animateMotion dur="9.5s" repeatCount="indefinite" rotate="auto">
-          <mpath href="#hSparkPath1"/>
-        </animateMotion>
-      </circle>
-      <circle r="2.0" fill="#67E8F9" opacity="0.82">
-        <animateMotion dur="12.5s" begin="-4.2s" repeatCount="indefinite" rotate="auto">
-          <mpath href="#hSparkPath2"/>
-        </animateMotion>
-      </circle>
-    </g>
-    <g class="rm-static">
-      <circle cx="592" cy="268" r="2.6" fill="#F7DB82" opacity="0.92"/>
-      <circle cx="322" cy="274" r="2.0" fill="#67E8F9" opacity="0.82"/>
+    <!-- Razor-Sharp Illuminated Studio Horizon Rail -->
+    <g>
+      <line x1="42" y1="286" x2="858" y2="286" stroke="#252B3D" stroke-width="1"/>
+      <line x1="42" y1="282.5" x2="42" y2="289.5" stroke="#6F778B" stroke-width="1" opacity="0.55"/>
+      <line x1="858" y1="282.5" x2="858" y2="289.5" stroke="#6F778B" stroke-width="1" opacity="0.55"/>
+      <path d="M 42 286 L 858 286" pathLength="1000" fill="none" stroke="url(#hHorizonBeam)" stroke-width="2" stroke-linecap="round" class="horizon-sweep"/>
     </g>
 
     <!-- Outlined Nanum Brush Signature tucked on Moonlit Ridge (Matches YouTube/LinkedIn Banners) -->
@@ -207,7 +194,7 @@
     <text x="42" y="184" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.8" font-weight="400" fill="#9AA1B4">Documenting the real builds, and what broke along the way, on YouTube.</text>
 
     <!-- Live Metric Chips (Auto-Updated Daily by GitHub Actions) -->
-    <g transform="translate(42, 208)">
+    <g transform="translate(42, 212)">
       <rect x="0.0" y="0" width="157.7" height="30" rx="15" fill="#131724" stroke="#232839" stroke-width="1"/><circle cx="15.0" cy="15" r="3.5" fill="#67E8F9"/><text x="26.0" y="19.5" font-size="11.5"><tspan font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-weight="700" fill="#F4F1EA">1,236</tspan><tspan dx="5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#9AA1B4">contributions</tspan></text><rect x="167.7" y="0" width="106.6" height="30" rx="15" fill="#131724" stroke="#232839" stroke-width="1"/><circle cx="182.7" cy="15" r="3.5" fill="#F0C451"/><text x="193.7" y="19.5" font-size="11.5"><tspan font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-weight="700" fill="#F4F1EA">52</tspan><tspan dx="5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#9AA1B4">releases</tspan></text><rect x="284.3" y="0" width="123.0" height="30" rx="15" fill="#131724" stroke="#232839" stroke-width="1"/><circle cx="299.3" cy="15" r="3.5" fill="#F97316"/><text x="310.3" y="19.5" font-size="11.5"><tspan font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-weight="700" fill="#F4F1EA">6</tspan><tspan dx="5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#9AA1B4">shipped apps</tspan></text>
     </g>
 

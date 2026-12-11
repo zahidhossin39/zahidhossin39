@@ -57,17 +57,17 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-river-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/divider-river-light.svg" />
-    <img src="./assets/divider-river-dark.svg" alt="Contribution River" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-pulse-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/divider-pulse-light.svg" />
+    <img src="./assets/divider-pulse-dark.svg" alt="Shipping Pulse" width="100%" />
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/river-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/river-light.svg" />
-    <img src="./assets/river-dark.svg" alt="Live 52-week GitHub Contribution River and language breakdown" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/telemetry-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/telemetry-light.svg" />
+    <img src="./assets/telemetry-dark.svg" alt="Live 52-week GitHub Shipping Pulse and language breakdown" width="100%" />
   </picture>
 </p>
 

@@ -156,7 +156,7 @@ def main() -> None:
         "hero_site_sig": (brush_reg, "zaidhossain.com", 21.0, 0.3),
         "sec_flagship": (serif_reg, "Flagship Products", 27.0, 0.0),
         "sec_studio": (serif_reg, "Studio Builds", 27.0, 0.0),
-        "sec_river": (serif_reg, "Contribution River", 27.0, 0.0),
+        "sec_pulse": (serif_reg, "Shipping Pulse", 27.0, 0.0),
         "sec_stack": (serif_reg, "Core Stack", 27.0, 0.0),
         "footer_headline": (serif_reg, "Need a custom website, desktop app, or AI automation?", 29.0, -0.15),
         "footer_sig": (brush_reg, "1% better, every day.", 24.0, 0.2),

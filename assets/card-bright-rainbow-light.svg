@@ -26,11 +26,10 @@
     <rect width="410" height="198" fill="url(#brAura)"/>
     <line x1="20" y1="1.2" x2="390" y2="1.2" stroke="rgba(255,255,255,0.9)" stroke-width="1"/>
 
-    <!-- Left Content -->
-    <rect x="20" y="20" width="30" height="30" rx="8.5" fill="#1F1722" stroke="#D97706" stroke-opacity="0.38" stroke-width="1"/>
-    <g transform="translate(27, 27)"><path d="M 2.5 12 A 5.5 5.5 0 0 1 13.5 12" fill="none" stroke="#F87171" stroke-width="1.8" stroke-linecap="round"/><path d="M 4.5 12 A 3.5 3.5 0 0 1 11.5 12" fill="none" stroke="#FBBF24" stroke-width="1.7" stroke-linecap="round"/><circle cx="8" cy="12" r="1.4" fill="#6366F1"/></g>
+    <!-- Left Content (Full-Bleed Original App Icon at 36x36) -->
+    <g transform="translate(20, 18)"><g transform="scale(0.5625)"><rect width="64" height="64" rx="14" fill="#17171A" stroke="rgba(255,255,255,0.14)" stroke-width="1.4"/><g stroke-linecap="round" stroke-width="4" fill="none"><path d="M12 44a20 20 0 0 1 40 0" stroke="#F87171"/><path d="M18 44a14 14 0 0 1 28 0" stroke="#FBBF24"/><path d="M24 44a8 8 0 0 1 16 0" stroke="#6366F1"/></g><circle cx="32" cy="44" r="3" fill="#F4F4F6"/></g></g>
 
-    <text x="58" y="40.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17.5" font-weight="700" fill="#151722">Bright Rainbow</text>
+    <text x="66" y="42.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17.5" font-weight="700" fill="#151722">Bright Rainbow</text>
 
     <text x="20" y="75" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" fill="#2A2E3E">Slingshot effort slider and quota</text>
     <text x="20" y="93" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" fill="#50576A">chips built for Antigravity.</text>

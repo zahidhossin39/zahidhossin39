@@ -8,10 +8,11 @@
       <stop offset="0%" stop-color="#B07A0E" stop-opacity="0.11"/>
       <stop offset="100%" stop-color="#B07A0E" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="ftWave" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#5B4AE6" stop-opacity="0.32"/>
-      <stop offset="48%" stop-color="#0E7490" stop-opacity="0.65"/>
-      <stop offset="100%" stop-color="#B07A0E" stop-opacity="0.85"/>
+    <linearGradient id="ftHorizon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#B07A0E" stop-opacity="0"/>
+      <stop offset="46%" stop-color="#0E7490" stop-opacity="0.72"/>
+      <stop offset="86%" stop-color="#B07A0E" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#B07A0E" stop-opacity="0"/>
     </linearGradient>
     <clipPath id="ftClip">
       <rect x="0.5" y="0.5" width="899" height="163" rx="16"/>
@@ -19,7 +20,7 @@
   </defs>
 
   <style>
-    .ft-flow { stroke-dasharray: 200 800; animation: ftGlide 8.5s linear infinite; }
+    .ft-flow { stroke-dasharray: 180 820; animation: ftGlide 8.2s linear infinite; }
     .ft-cta-gleam { stroke-dasharray: 90 510; animation: ftGleam 5.2s linear infinite; }
     @keyframes ftGlide { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
     @keyframes ftGleam { from { stroke-dashoffset: 600; } to { stroke-dashoffset: 0; } }
@@ -31,10 +32,11 @@
     <rect width="900" height="164" fill="url(#ftGlow)"/>
     <line x1="24" y1="1.2" x2="876" y2="1.2" stroke="rgba(255,255,255,0.9)" stroke-width="1"/>
 
-    <!-- Quiet River Ripples Along Footer Harbor -->
-    <path d="M -10 144 C 180 128, 340 156, 520 140 C 680 126, 790 150, 910 136" fill="none" stroke="#D8D3C6" stroke-width="1.3"/>
-    <path d="M -10 152 C 190 138, 355 162, 530 148 C 690 136, 800 156, 910 146" fill="none" stroke="#D8D3C6" stroke-width="1" opacity="0.7"/>
-    <path d="M -10 144 C 180 128, 340 156, 520 140 C 680 126, 790 150, 910 136" pathLength="1000" fill="none" stroke="url(#ftWave)" stroke-width="2" stroke-linecap="round" class="ft-flow"/>
+    <!-- Subtle Moonlit Studio Horizon Rail -->
+    <line x1="38" y1="140.5" x2="38" y2="147.5" stroke="#757C90" stroke-width="1" opacity="0.45"/>
+    <line x1="862" y1="140.5" x2="862" y2="147.5" stroke="#757C90" stroke-width="1" opacity="0.45"/>
+    <path d="M 38 144 L 862 144" fill="none" stroke="#D8D3C6" stroke-width="1"/>
+    <path d="M 38 144 L 862 144" pathLength="1000" fill="none" stroke="url(#ftHorizon)" stroke-width="1.8" stroke-linecap="round" class="ft-flow"/>
 
     <!-- Left Editorial Offer -->
     <circle cx="42" cy="34" r="3" fill="#B07A0E"/>

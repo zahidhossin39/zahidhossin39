@@ -32,8 +32,8 @@ EXPECTED_BASENAMES = [
     "card-computer-auto",
     "card-bright-rainbow",
     "card-cadence",
-    "divider-river",
-    "river",
+    "divider-pulse",
+    "telemetry",
     "divider-stack",
     "stack",
     "footer",
@@ -202,7 +202,7 @@ class TestProfileAssets(unittest.TestCase):
                 "repos": {"Silent-Voice": {"name": "Silent-Voice", "stars": 0, "releases": 0, "latest_release": None}},
                 "languages": [],
             }
-            svg = generate_assets.render_river("dark", stats)
+            svg = generate_assets.render_telemetry("dark", stats)
             root = ET.fromstring(svg)
             # Check peak pill rect stays strictly within [34, 866] AND never overlaps peak dot/beacon
             pills = [
@@ -247,9 +247,9 @@ class TestProfileAssets(unittest.TestCase):
                 self.assertIn('class="smil-motion"', raw, f"{p.name} missing smil-motion wrapper")
                 self.assertIn('class="rm-static"', raw, f"{p.name} missing static reduced-motion fallback")
 
-    def test_live_river_peak_pill_clear_of_peak_dot_and_kpis(self) -> None:
+    def test_live_telemetry_peak_pill_clear_of_peak_dot_and_kpis(self) -> None:
         for theme in ("dark", "light"):
-            svg = generate_assets.render_river(theme, self.stats)
+            svg = generate_assets.render_telemetry(theme, self.stats)
             root = ET.fromstring(svg)
             pills = [el for el in root.iter() if el.tag.endswith("rect") and el.attrib.get("rx") == "10"]
             dots = [el for el in root.iter() if el.tag.endswith("circle") and el.attrib.get("r") == "3.8"]
@@ -304,7 +304,7 @@ class TestProfileAssets(unittest.TestCase):
                 {"name": "Python", "bytes": 100, "color": "#3572A5"},
             ],
         }
-        svg = generate_assets.render_river("dark", single_week_stats)
+        svg = generate_assets.render_telemetry("dark", single_week_stats)
         root = ET.fromstring(svg)
         self.assertIsNotNone(root)
         self.assertEqual(sum(generate_assets.largest_remainder_percents([100, 100, 100])), 100)
@@ -341,6 +341,29 @@ class TestProfileAssets(unittest.TestCase):
             self.assertGreater(x, prev_end)
             prev_end = x + w
         self.assertLess(42.0 + prev_end, 640.0)
+
+    def test_original_app_logos_present_and_no_river_motif(self) -> None:
+        sky = (self.assets_dir / "card-skyshot-dark.svg").read_text(encoding="utf-8")
+        self.assertEqual(sky.count('fill="#FDFCF9"'), 5, "Sky Shot must render all 5 original star petals")
+        self.assertIn("skOrigBg", sky)
+
+        mus = (self.assets_dir / "card-musely-dark.svg").read_text(encoding="utf-8")
+        self.assertIn("#f4ff90", mus.lower(), "Musely must render its original lime mark")
+        self.assertIn("muOrigBg", mus)
+
+        ca = (self.assets_dir / "card-computer-auto-dark.svg").read_text(encoding="utf-8")
+        self.assertIn("caOrigBody", ca, "Computer-Auto must render its original mascot logo")
+
+        br = (self.assets_dir / "card-bright-rainbow-dark.svg").read_text(encoding="utf-8")
+        self.assertIn('d="M12 44a20 20 0 0 1 40 0"', br, "Bright Rainbow must use verbatim logo.svg")
+
+        cd = (self.assets_dir / "card-cadence-dark.svg").read_text(encoding="utf-8")
+        self.assertIn("cdOrigTile", cd, "Cadence must use verbatim breather-tile.svg")
+
+        self.assertNotIn("river", self.readme.lower())
+        for name in ("hero-dark.svg", "telemetry-dark.svg", "stack-dark.svg", "footer-dark.svg"):
+            raw = (self.assets_dir / name).read_text(encoding="utf-8")
+            self.assertNotIn("Contribution River", raw)
 
 
 if __name__ == "__main__":
