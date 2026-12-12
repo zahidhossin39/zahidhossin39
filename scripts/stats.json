@@ -1,8 +1,8 @@
 {
   "login": "zahidhossin39",
   "contributions": {
-    "total": 1240,
-    "active_days": 139,
+    "total": 1248,
+    "active_days": 140,
     "peak_day": {
       "date": "2026-12-01",
       "count": 63
@@ -270,7 +270,7 @@
       },
       {
         "week_start": "2026-12-06",
-        "total": 74,
+        "total": 82,
         "max_day": 39
       }
     ]
@@ -345,18 +345,18 @@
       "color": "#A97BFF"
     },
     {
-      "name": "HTML",
-      "bytes": 277820,
-      "color": "#e34c26"
-    },
-    {
       "name": "JavaScript",
-      "bytes": 236539,
+      "bytes": 288935,
       "color": "#f1e05a"
     },
     {
+      "name": "HTML",
+      "bytes": 269377,
+      "color": "#e34c26"
+    },
+    {
       "name": "CSS",
-      "bytes": 218016,
+      "bytes": 195636,
       "color": "#663399"
     },
     {
