@@ -1,18 +1,13 @@
 {
   "login": "zahidhossin39",
   "contributions": {
-    "total": 1309,
-    "active_days": 142,
+    "total": 1316,
+    "active_days": 143,
     "peak_day": {
       "date": "2026-12-01",
       "count": 63
     },
     "weeks": [
-      {
-        "week_start": "2025-12-14",
-        "total": 0,
-        "max_day": 0
-      },
       {
         "week_start": "2025-12-21",
         "total": 0,
@@ -270,14 +265,19 @@
       },
       {
         "week_start": "2026-12-13",
-        "total": 34,
-        "max_day": 31
+        "total": 35,
+        "max_day": 32
+      },
+      {
+        "week_start": "2026-12-20",
+        "total": 6,
+        "max_day": 6
       }
     ]
   },
   "summary": {
     "pinned_apps": 6,
-    "pinned_releases": 54
+    "pinned_releases": 56
   },
   "repos": {
     "Silent-Voice": {
@@ -290,8 +290,8 @@
     "SkyShot": {
       "name": "SkyShot",
       "stars": 1,
-      "releases": 19,
-      "latest_release": "v1.5.1",
+      "releases": 21,
+      "latest_release": "v1.6.1",
       "url": "https://github.com/zahidhossin39/SkyShot"
     },
     "musely": {
@@ -326,12 +326,12 @@
   "languages": [
     {
       "name": "Rust",
-      "bytes": 1878963,
+      "bytes": 1900747,
       "color": "#dea584"
     },
     {
       "name": "TypeScript",
-      "bytes": 1437084,
+      "bytes": 1444572,
       "color": "#3178c6"
     },
     {
@@ -351,12 +351,12 @@
     },
     {
       "name": "HTML",
-      "bytes": 269377,
+      "bytes": 271828,
       "color": "#e34c26"
     },
     {
       "name": "CSS",
-      "bytes": 204141,
+      "bytes": 206617,
       "color": "#663399"
     },
     {
