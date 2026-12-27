@@ -93,7 +93,7 @@
   <text x="273.0" y="139.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.8" font-weight="500" fill="#303647">Piper TTS</text>
 
     <line x1="28" y1="166" x2="398" y2="166" stroke="#D8D3C6" stroke-width="1"/>
-    <text x="28" y="188" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.2" fill="#50576A">v0.4.0 · 18 releases · 4 ★ · Win · Mac · Linux</text>
+    <text x="28" y="188" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.2" fill="#50576A">v1.0.0 · 19 releases · 4 ★ · Win · Mac · Linux</text>
     <text x="398" y="188" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600" fill="#D94E08">Explore ↗</text>
 
     <!-- RIGHT ANIMATED LIVE STAGE -->

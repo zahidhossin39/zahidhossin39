@@ -1,18 +1,13 @@
 {
   "login": "zahidhossin39",
   "contributions": {
-    "total": 1333,
-    "active_days": 147,
+    "total": 1345,
+    "active_days": 148,
     "peak_day": {
       "date": "2026-12-01",
       "count": 63
     },
     "weeks": [
-      {
-        "week_start": "2025-12-21",
-        "total": 0,
-        "max_day": 0
-      },
       {
         "week_start": "2025-12-28",
         "total": 0,
@@ -270,21 +265,26 @@
       },
       {
         "week_start": "2026-12-20",
-        "total": 22,
-        "max_day": 7
+        "total": 29,
+        "max_day": 8
+      },
+      {
+        "week_start": "2026-12-27",
+        "total": 5,
+        "max_day": 5
       }
     ]
   },
   "summary": {
     "pinned_apps": 6,
-    "pinned_releases": 60
+    "pinned_releases": 61
   },
   "repos": {
     "Silent-Voice": {
       "name": "Silent-Voice",
       "stars": 4,
-      "releases": 18,
-      "latest_release": "v0.4.0",
+      "releases": 19,
+      "latest_release": "v1.0.0",
       "url": "https://github.com/zahidhossin39/Silent-Voice"
     },
     "SkyShot": {
@@ -326,12 +326,12 @@
   "languages": [
     {
       "name": "Rust",
-      "bytes": 1976268,
+      "bytes": 2002169,
       "color": "#dea584"
     },
     {
       "name": "TypeScript",
-      "bytes": 1549647,
+      "bytes": 1637649,
       "color": "#3178c6"
     },
     {
@@ -345,14 +345,14 @@
       "color": "#A97BFF"
     },
     {
+      "name": "HTML",
+      "bytes": 333356,
+      "color": "#e34c26"
+    },
+    {
       "name": "JavaScript",
       "bytes": 310508,
       "color": "#f1e05a"
-    },
-    {
-      "name": "HTML",
-      "bytes": 277069,
-      "color": "#e34c26"
     },
     {
       "name": "CSS",
