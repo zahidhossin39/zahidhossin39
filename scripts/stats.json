@@ -1,8 +1,8 @@
 {
   "login": "zahidhossin39",
   "contributions": {
-    "total": 1349,
-    "active_days": 150,
+    "total": 1278,
+    "active_days": 122,
     "peak_day": {
       "date": "2026-12-01",
       "count": 63
@@ -15,8 +15,8 @@
       },
       {
         "week_start": "2026-01-04",
-        "total": 20,
-        "max_day": 9
+        "total": 0,
+        "max_day": 0
       },
       {
         "week_start": "2026-01-11",
@@ -25,8 +25,8 @@
       },
       {
         "week_start": "2026-01-18",
-        "total": 8,
-        "max_day": 3
+        "total": 0,
+        "max_day": 0
       },
       {
         "week_start": "2026-01-25",
@@ -50,18 +50,18 @@
       },
       {
         "week_start": "2026-02-22",
-        "total": 5,
-        "max_day": 2
+        "total": 0,
+        "max_day": 0
       },
       {
         "week_start": "2026-03-01",
-        "total": 5,
-        "max_day": 5
+        "total": 0,
+        "max_day": 0
       },
       {
         "week_start": "2026-03-08",
-        "total": 10,
-        "max_day": 5
+        "total": 0,
+        "max_day": 0
       },
       {
         "week_start": "2026-03-15",
@@ -80,8 +80,8 @@
       },
       {
         "week_start": "2026-04-05",
-        "total": 11,
-        "max_day": 5
+        "total": 0,
+        "max_day": 0
       },
       {
         "week_start": "2026-04-12",
@@ -90,23 +90,23 @@
       },
       {
         "week_start": "2026-04-19",
-        "total": 9,
-        "max_day": 3
+        "total": 0,
+        "max_day": 0
       },
       {
         "week_start": "2026-04-26",
-        "total": 7,
+        "total": 6,
         "max_day": 5
       },
       {
         "week_start": "2026-05-03",
-        "total": 12,
-        "max_day": 6
+        "total": 2,
+        "max_day": 1
       },
       {
         "week_start": "2026-05-10",
-        "total": 2,
-        "max_day": 1
+        "total": 0,
+        "max_day": 0
       },
       {
         "week_start": "2026-05-17",
@@ -190,7 +190,7 @@
       },
       {
         "week_start": "2026-09-06",
-        "total": 24,
+        "total": 23,
         "max_day": 10
       },
       {
@@ -270,8 +270,8 @@
       },
       {
         "week_start": "2026-12-27",
-        "total": 9,
-        "max_day": 5
+        "total": 20,
+        "max_day": 11
       }
     ]
   },
@@ -341,7 +341,7 @@
     },
     {
       "name": "Kotlin",
-      "bytes": 604142,
+      "bytes": 659628,
       "color": "#A97BFF"
     },
     {
